@@ -30,6 +30,8 @@
 
         <div class="flex items-center gap-4 text-sm">
           <% if authenticated? %>
+            <%= link_to "Today", today_path, class: "underline hover:no-underline" %>
+            <%= link_to "Graphs", graphs_path, class: "underline hover:no-underline" %>
             <span class="text-gray-600"><%= Current.user.email_address %></span>
             <%= link_to "Settings", edit_settings_path, class: "underline hover:no-underline" %>
             <%= button_to "Sign out", session_path, method: :delete, class: "underline hover:no-underline cursor-pointer" %>

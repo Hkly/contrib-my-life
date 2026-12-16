@@ -63,4 +63,30 @@ class EntriesControllerTest < ActionDispatch::IntegrationTest
       assert_redirected_to graphs(:pushups)
     end
   end
+
+  test "update from a Today card returns the card" do
+    graph = graphs(:pushups)
+    patch graph_entry_path(graph, Date.current.iso8601), params: { entry: { count: 7 } }, headers: { "Turbo-Frame" => "today_graph_#{graph.id}" }
+
+    assert_response :success
+    assert_select "turbo-frame#today_graph_#{graph.id}", text: /Logged: 7/
+    assert_select "#entry_notice", "Saved."
+  end
+
+  test "invalid update from a Today card re-renders the card with errors" do
+    graph = graphs(:pushups)
+    patch graph_entry_path(graph, Date.current.iso8601), params: { entry: { count: 0 } }, headers: { "Turbo-Frame" => "today_graph_#{graph.id}" }
+
+    assert_response :unprocessable_entity
+    assert_select "turbo-frame#today_graph_#{graph.id}", text: /Not logged yet/
+  end
+
+  test "destroy from a Today card returns the cleared card" do
+    graph = graphs(:pushups)
+    graph.entries.create!(logged_on: Date.current, count: 3)
+    delete graph_entry_path(graph, Date.current.iso8601), headers: { "Turbo-Frame" => "today_graph_#{graph.id}" }
+
+    assert_select "turbo-frame#today_graph_#{graph.id}", text: /Not logged yet/
+    assert_select "#entry_notice", "Cleared."
+  end
 end

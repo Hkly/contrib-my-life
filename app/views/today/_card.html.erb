@@ -1,0 +1,22 @@
+<%= turbo_frame_tag dom_id(graph, :today), class: "block" do %>
+  <article class="rounded-lg border border-gray-200 p-4">
+    <header class="flex items-center justify-between gap-4">
+      <%= link_to graph.name, graph, class: "text-xl font-semibold underline hover:no-underline", data: { turbo_frame: "_top" } %>
+      <% if entry.persisted? %>
+        <span class="text-sm font-medium text-green-700">✓ Logged: <%= entry.label %></span>
+      <% else %>
+        <span class="text-sm text-gray-500">Not logged yet</span>
+      <% end %>
+    </header>
+
+    <div class="mt-4 flex flex-wrap items-start gap-8">
+      <div class="inline-grid grid-flow-col grid-rows-7 gap-[3px]" aria-label="Last <%= TodayHelper::RECENT_WEEKS %> weeks">
+        <%= render "graphs/calendar_days", graph: graph, calendar: ContributionCalendar.new(graph, week_count: TodayHelper::RECENT_WEEKS), editable: false %>
+      </div>
+
+      <div class="flex-1 min-w-48">
+        <%= render "entries/editor", graph: graph, entry: entry, compact: true, notice: local_assigns[:notice] %>
+      </div>
+    </div>
+  </article>
+<% end %>

@@ -7,7 +7,11 @@ class EntriesController < ApplicationController
   end
 
   def update
-    if @entry.update(entry_params)
+    saved = @entry.update(entry_params)
+
+    if today_card_request?
+      render_today_card notice: ("Saved." if saved), status: saved ? :ok : :unprocessable_entity
+    elsif saved
       respond_to do |format|
         format.turbo_stream { flash.now[:notice] = "Saved." }
         format.html { redirect_to @graph, notice: "Saved." }
@@ -21,12 +25,16 @@ class EntriesController < ApplicationController
     @entry.destroy if @entry.persisted?
     @entry = @graph.entries.new(logged_on: @entry.logged_on)
 
-    respond_to do |format|
-      format.turbo_stream do
-        flash.now[:notice] = "Cleared."
-        render :update
+    if today_card_request?
+      render_today_card notice: "Cleared."
+    else
+      respond_to do |format|
+        format.turbo_stream do
+          flash.now[:notice] = "Cleared."
+          render :update
+        end
+        format.html { redirect_to @graph, notice: "Cleared.", status: :see_other }
       end
-      format.html { redirect_to @graph, notice: "Cleared.", status: :see_other }
     end
   end
 
@@ -39,5 +47,14 @@ class EntriesController < ApplicationController
 
     def entry_params
       params.expect(entry: [ :count, :activity_id ])
+    end
+
+    # Forms on the Today page live in a per-graph Turbo Frame and get that card back.
+    def today_card_request?
+      turbo_frame_request_id == helpers.dom_id(@graph, :today)
+    end
+
+    def render_today_card(notice:, status: :ok)
+      render partial: "today/card", formats: :html, locals: { graph: @graph, entry: @entry, notice: notice }, status: status
     end
 end

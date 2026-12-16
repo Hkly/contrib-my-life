@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   resource :session
   resource :registration, only: %i[ new create ]
   resource :settings, only: %i[ edit update ]
+  resource :today, only: :show, controller: "today"
   resources :passwords, param: :token
 
   resources :graphs do
@@ -19,5 +20,5 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   # Defines the root path route ("/")
-  root "graphs#index"
+  root "today#show"
 end

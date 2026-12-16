@@ -5,12 +5,12 @@ class GraphsControllerTest < ActionDispatch::IntegrationTest
 
   test "index requires sign in" do
     sign_out
-    get root_path
+    get graphs_path
     assert_redirected_to new_session_path
   end
 
   test "index lists only the current user's graphs" do
-    get root_path
+    get graphs_path
     assert_response :success
     assert_select "#graph_#{graphs(:exercise).id}"
     assert_select "#graph_#{graphs(:reading).id}", count: 0

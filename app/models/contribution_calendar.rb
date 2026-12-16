@@ -8,15 +8,16 @@ class ContributionCalendar
     end
   end
 
-  attr_reader :graph, :end_date
+  attr_reader :graph, :end_date, :week_count
 
-  def initialize(graph, end_date: Date.current)
+  def initialize(graph, end_date: Date.current, week_count: WEEKS)
     @graph = graph
     @end_date = end_date
+    @week_count = week_count
   end
 
   def start_date
-    end_date.beginning_of_week(:sunday) - (WEEKS - 1).weeks
+    end_date.beginning_of_week(:sunday) - (week_count - 1).weeks
   end
 
   def weeks

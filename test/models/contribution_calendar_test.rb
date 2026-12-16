@@ -31,4 +31,8 @@ class ContributionCalendarTest < ActiveSupport::TestCase
     assert_equal 0, days.find { |day| day.entry.nil? && !day.future? }.level
     assert_equal ContributionCalendar::LEVELS, days.find(&:entry).level
   end
+
+  test "can show fewer weeks" do
+    assert_equal 8, ContributionCalendar.new(graphs(:pushups), week_count: 8).weeks.size
+  end
 end
