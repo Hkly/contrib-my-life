@@ -17,4 +17,18 @@ class UserTest < ActiveSupport::TestCase
     assert_not user.valid?
     assert_includes user.errors[:password], "is too short (minimum is 8 characters)"
   end
+
+  test "normalizes a browser time zone to its Rails name" do
+    assert_equal "Pacific Time (US & Canada)", User.new(time_zone: "America/Los_Angeles").time_zone
+  end
+
+  test "defaults a blank time zone to UTC" do
+    assert_equal "UTC", User.new(time_zone: "").time_zone
+  end
+
+  test "rejects an unknown time zone" do
+    user = User.new(email_address: "tz@example.com", password: "password123", time_zone: "Mars/Olympus_Mons")
+    assert_not user.valid?
+    assert_includes user.errors[:time_zone], "is not a valid time zone"
+  end
 end

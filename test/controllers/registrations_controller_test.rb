@@ -8,11 +8,12 @@ class RegistrationsControllerTest < ActionDispatch::IntegrationTest
 
   test "create with valid params signs the user in" do
     assert_difference "User.count", 1 do
-      post registration_path, params: { user: { email_address: "new@example.com", password: "password123", password_confirmation: "password123" } }
+      post registration_path, params: { user: { email_address: "new@example.com", password: "password123", password_confirmation: "password123", time_zone: "America/New_York" } }
     end
 
     assert_redirected_to root_path
     assert cookies[:session_id]
+    assert_equal "Eastern Time (US & Canada)", User.find_by(email_address: "new@example.com").time_zone
   end
 
   test "create with mismatched password confirmation" do

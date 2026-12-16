@@ -51,4 +51,16 @@ class EntriesControllerTest < ActionDispatch::IntegrationTest
     patch graph_entry_path(graphs(:reading), Date.current.iso8601), params: { entry: { count: 1 } }
     assert_response :not_found
   end
+
+  test "today follows the user's time zone" do
+    users(:one).update!(time_zone: "Pacific Time (US & Canada)")
+
+    travel_to Time.utc(2026, 12, 17, 3) do # Dec 16, 7 PM in Los Angeles
+      patch graph_entry_path(graphs(:pushups), "2026-12-17"), params: { entry: { count: 1 } }
+      assert_response :unprocessable_entity
+
+      patch graph_entry_path(graphs(:pushups), "2026-12-16"), params: { entry: { count: 1 } }
+      assert_redirected_to graphs(:pushups)
+    end
+  end
 end
