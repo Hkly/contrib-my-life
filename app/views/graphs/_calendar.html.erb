@@ -1,7 +1,15 @@
 <div class="overflow-x-auto pb-2" data-controller="scroll-to-end">
-  <div class="inline-grid grid-flow-col grid-rows-7 gap-[3px]">
-    <% calendar.weeks.flatten.each do |day| %>
-      <%= render "entries/square", graph: graph, date: day.date, entry: day.entry, editable: editable %>
-    <% end %>
-  </div>
+  <%= tag.div id: calendar_grid_id(graph), class: "inline-grid grid-flow-col grid-rows-7 gap-[3px]" do %>
+    <%= render "graphs/calendar_days", graph: graph, calendar: calendar, editable: editable %>
+  <% end %>
 </div>
+
+<% if graph.mode_count? %>
+  <div class="mt-2 flex items-center justify-end gap-[3px] text-xs text-gray-600" aria-label="Legend">
+    <span class="mr-1">Less</span>
+    <% (0..ContributionCalendar::LEVELS).each do |level| %>
+      <span class="size-3 rounded-sm outline-1 -outline-offset-1 outline-black/5" style="background-color: <%= level_color(graph, level) %>"></span>
+    <% end %>
+    <span class="ml-1">More</span>
+  </div>
+<% end %>

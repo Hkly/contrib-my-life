@@ -16,4 +16,19 @@ class ContributionCalendarTest < ActiveSupport::TestCase
 
     assert_equal entry, day.entry
   end
+
+  test "count levels are relative to the busiest day shown" do
+    graph = graphs(:pushups)
+    { 2 => 1, 3 => 6, 4 => 15 }.each { |days_ago, count| graph.entries.create!(logged_on: Date.current - days_ago, count: count) }
+    levels = ContributionCalendar.new(graph).days.select(&:entry).to_h { |day| [ day.entry.count, day.level ] }
+
+    assert_equal({ 1 => 1, 6 => 2, 15 => 3, 20 => 4 }, levels)
+  end
+
+  test "empty days are level 0 and activity days use the top level" do
+    days = ContributionCalendar.new(graphs(:exercise)).days
+
+    assert_equal 0, days.find { |day| day.entry.nil? && !day.future? }.level
+    assert_equal ContributionCalendar::LEVELS, days.find(&:entry).level
+  end
 end

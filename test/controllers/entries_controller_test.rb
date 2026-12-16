@@ -15,7 +15,7 @@ class EntriesControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_response :success
-    assert_turbo_stream action: :replace, target: "graph_#{graphs(:pushups).id}_#{Date.current.iso8601}"
+    assert_turbo_stream action: :update, target: "graph_#{graphs(:pushups).id}_calendar"
     assert_equal 5, graphs(:pushups).entries.find_by(logged_on: Date.current).count
   end
 
@@ -39,7 +39,7 @@ class EntriesControllerTest < ActionDispatch::IntegrationTest
     assert_difference "Entry.count", -1 do
       delete graph_entry_path(graphs(:pushups), entry.logged_on.iso8601), as: :turbo_stream
     end
-    assert_turbo_stream action: :replace, target: "graph_#{graphs(:pushups).id}_#{entry.logged_on.iso8601}"
+    assert_turbo_stream action: :update, target: "graph_#{graphs(:pushups).id}_calendar"
   end
 
   test "an invalid date is not found" do

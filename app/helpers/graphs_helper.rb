@@ -1,16 +1,33 @@
 module GraphsHelper
   EMPTY_SQUARE_COLOR = "#ebedf0"
+  # Share of the graph color mixed into the empty color for count levels 1 through 4.
+  LEVEL_WEIGHTS = [ 0, 0.4, 0.6, 0.8, 1.0 ].freeze
+
+  def calendar_grid_id(graph)
+    "graph_#{graph.id}_calendar"
+  end
 
   def square_id(graph, date)
     "graph_#{graph.id}_#{date.iso8601}"
   end
 
-  def square_color(entry)
-    entry&.persisted? ? entry.color : EMPTY_SQUARE_COLOR
+  def square_color(graph, day)
+    return EMPTY_SQUARE_COLOR unless day.entry
+
+    graph.mode_count? ? level_color(graph, day.level) : day.entry.color
   end
 
-  def square_title(date, entry)
-    label = entry&.persisted? ? entry.label : "No entry"
-    "#{l(date, format: :long)}: #{label}"
+  def level_color(graph, level)
+    mix_colors(graph.color, EMPTY_SQUARE_COLOR, LEVEL_WEIGHTS.fetch(level))
   end
+
+  def square_title(day)
+    "#{l(day.date, format: :long)}: #{day.entry ? day.entry.label : "No entry"}"
+  end
+
+  private
+    def mix_colors(color, base, weight)
+      color_rgb, base_rgb = [ color, base ].map { |hex| hex.delete_prefix("#").scan(/../).map(&:hex) }
+      format("#%02x%02x%02x", *color_rgb.zip(base_rgb).map { |c, b| (c * weight + b * (1 - weight)).round })
+    end
 end
