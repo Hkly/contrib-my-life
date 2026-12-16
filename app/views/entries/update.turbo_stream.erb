@@ -1,0 +1,2 @@
+<%= turbo_stream.replace square_id(@graph, @entry.logged_on), partial: "entries/square", locals: { graph: @graph, date: @entry.logged_on, entry: @entry, editable: true } %>
+<%= turbo_stream.update "entry_editor", partial: "entries/editor", locals: { graph: @graph, entry: @entry } %>

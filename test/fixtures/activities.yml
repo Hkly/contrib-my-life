@@ -1,0 +1,9 @@
+lifting:
+  graph: exercise
+  name: Lifting
+  color: "#cf222e"
+
+cardio:
+  graph: exercise
+  name: Cardio
+  color: "#0969da"

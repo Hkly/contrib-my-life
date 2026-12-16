@@ -10,9 +10,41 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_16_210302) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_215450) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "activities", force: :cascade do |t|
+    t.bigint "graph_id", null: false
+    t.string "name", null: false
+    t.string "color", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["graph_id", "name"], name: "index_activities_on_graph_id_and_name", unique: true
+    t.index ["graph_id"], name: "index_activities_on_graph_id"
+  end
+
+  create_table "entries", force: :cascade do |t|
+    t.bigint "graph_id", null: false
+    t.bigint "activity_id"
+    t.date "logged_on", null: false
+    t.integer "count"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["activity_id"], name: "index_entries_on_activity_id"
+    t.index ["graph_id", "logged_on"], name: "index_entries_on_graph_id_and_logged_on", unique: true
+    t.index ["graph_id"], name: "index_entries_on_graph_id"
+  end
+
+  create_table "graphs", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "name", null: false
+    t.string "mode", default: "count", null: false
+    t.string "color", default: "#216e39", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_graphs_on_user_id"
+  end
 
   create_table "sessions", force: :cascade do |t|
     t.bigint "user_id", null: false
@@ -201,6 +233,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_16_210302) do
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
+  add_foreign_key "activities", "graphs"
+  add_foreign_key "entries", "activities"
+  add_foreign_key "entries", "graphs"
+  add_foreign_key "graphs", "users"
   add_foreign_key "sessions", "users"
   add_foreign_key "solid_queue_batch_executions", "solid_queue_batches", column: "batch_id", on_delete: :cascade
   add_foreign_key "solid_queue_batch_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade

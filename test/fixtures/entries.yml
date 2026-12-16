@@ -1,0 +1,9 @@
+yesterday_lifting:
+  graph: exercise
+  activity: lifting
+  logged_on: <%= Date.current - 1 %>
+
+yesterday_pushups:
+  graph: pushups
+  count: 20
+  logged_on: <%= Date.current - 1 %>

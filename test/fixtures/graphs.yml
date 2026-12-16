@@ -1,0 +1,17 @@
+exercise:
+  user: one
+  name: Exercise
+  mode: activity
+  color: "#216e39"
+
+pushups:
+  user: one
+  name: Push-ups
+  mode: count
+  color: "#216e39"
+
+reading:
+  user: two
+  name: Reading
+  mode: count
+  color: "#0969da"

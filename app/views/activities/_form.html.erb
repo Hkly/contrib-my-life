@@ -1,0 +1,15 @@
+<%= form_with model: [ graph, activity ], class: "contents" do |form| %>
+  <%= render "shared/errors", record: activity %>
+
+  <div class="my-5">
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true, autofocus: true, placeholder: "Lifting", class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-full" %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :color %>
+    <%= form.color_field :color, value: activity.color.presence || graph.color, class: "block mt-2 h-10 w-20 cursor-pointer" %>
+  </div>
+
+  <%= form.submit class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium cursor-pointer" %>
+<% end %>

@@ -1,0 +1,58 @@
+require "test_helper"
+
+class GraphsControllerTest < ActionDispatch::IntegrationTest
+  setup { sign_in_as users(:one) }
+
+  test "index requires sign in" do
+    sign_out
+    get root_path
+    assert_redirected_to new_session_path
+  end
+
+  test "index lists only the current user's graphs" do
+    get root_path
+    assert_response :success
+    assert_select "#graph_#{graphs(:exercise).id}"
+    assert_select "#graph_#{graphs(:reading).id}", count: 0
+  end
+
+  test "show renders the calendar" do
+    get graph_path(graphs(:pushups))
+    assert_response :success
+    assert_select "##{"graph_#{graphs(:pushups).id}_#{Date.current.iso8601}"}"
+  end
+
+  test "can't see another user's graph" do
+    get graph_path(graphs(:reading))
+    assert_response :not_found
+  end
+
+  test "create" do
+    assert_difference "users(:one).graphs.count", 1 do
+      post graphs_path, params: { graph: { name: "Water", mode: "count", color: "#0969da" } }
+    end
+    assert_redirected_to graph_path(Graph.last)
+  end
+
+  test "create with invalid params" do
+    assert_no_difference "Graph.count" do
+      post graphs_path, params: { graph: { name: "", mode: "count", color: "#0969da" } }
+    end
+    assert_response :unprocessable_entity
+  end
+
+  test "update ignores mode changes" do
+    patch graph_path(graphs(:pushups)), params: { graph: { name: "Pull-ups", mode: "activity" } }
+
+    assert_redirected_to graph_path(graphs(:pushups))
+    assert_equal "Pull-ups", graphs(:pushups).reload.name
+    assert graphs(:pushups).mode_count?
+  end
+
+  test "destroy" do
+    assert_difference "Graph.count", -1 do
+      delete graph_path(graphs(:pushups))
+    end
+    assert_redirected_to graphs_path
+  end
+end

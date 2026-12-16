@@ -1,0 +1,7 @@
+<div class="overflow-x-auto pb-2" data-controller="scroll-to-end">
+  <div class="inline-grid grid-flow-col grid-rows-7 gap-[3px]">
+    <% calendar.weeks.flatten.each do |day| %>
+      <%= render "entries/square", graph: graph, date: day.date, entry: day.entry, editable: editable %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,41 @@
+<h2 class="font-semibold text-lg"><%= l(entry.logged_on, format: :long) %></h2>
+
+<% if notice = flash[:notice] %>
+  <p class="mt-2 text-green-600 text-sm font-medium" id="entry_notice"><%= notice %></p>
+<% end %>
+
+<% if graph.mode_activity? && graph.activities.empty? %>
+  <p class="mt-2 text-gray-600">
+    This graph has no activities yet.
+    <%= link_to "Add an activity", new_graph_activity_path(graph), class: "underline hover:no-underline", data: { turbo_frame: "_top" } %>
+    to start logging.
+  </p>
+<% else %>
+  <%= form_with model: entry, url: graph_entry_path(graph, entry.logged_on.iso8601), method: :patch, class: "contents" do |form| %>
+    <%= render "shared/errors", record: entry %>
+
+    <% if graph.mode_count? %>
+      <div class="my-3">
+        <%= form.label :count, "How many?" %>
+        <%= form.number_field :count, min: 1, step: 1, required: true, autofocus: true, class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-32" %>
+      </div>
+    <% else %>
+      <fieldset class="my-3">
+        <legend>What did you do?</legend>
+        <% graph.activities.each do |activity| %>
+          <label class="mt-2 flex items-center gap-2">
+            <%= form.radio_button :activity_id, activity.id, required: true %>
+            <span class="size-3 rounded-sm" style="background-color: <%= activity.color %>"></span>
+            <%= activity.name %>
+          </label>
+        <% end %>
+      </fieldset>
+    <% end %>
+
+    <%= form.submit "Save", class: "rounded-md px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium cursor-pointer" %>
+  <% end %>
+<% end %>
+
+<% if entry.persisted? %>
+  <%= button_to "Clear day", graph_entry_path(graph, entry.logged_on.iso8601), method: :delete, class: "mt-3 text-sm underline hover:no-underline text-red-600 cursor-pointer" %>
+<% end %>

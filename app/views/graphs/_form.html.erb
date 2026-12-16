@@ -1,0 +1,31 @@
+<%= form_with model: graph, class: "contents" do |form| %>
+  <%= render "shared/errors", record: graph %>
+
+  <div class="my-5">
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true, autofocus: true, placeholder: "Exercise", class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-full" %>
+  </div>
+
+  <% if graph.new_record? %>
+    <fieldset class="my-5">
+      <legend>How do you want to log each day?</legend>
+      <label class="mt-2 flex items-start gap-2">
+        <%= form.radio_button :mode, "count", checked: graph.mode_count? || graph.mode.blank? %>
+        <span><strong>Count</strong> — enter a number, like GitHub contributions.</span>
+      </label>
+      <label class="mt-2 flex items-start gap-2">
+        <%= form.radio_button :mode, "activity" %>
+        <span><strong>Activity</strong> — pick one activity per day, each with its own color.</span>
+      </label>
+    </fieldset>
+  <% else %>
+    <p class="my-5 text-gray-600">Mode: <%= graph.mode.humanize %> (this can't change after you create the graph)</p>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.label :color, graph.mode_activity? ? "Base color" : "Square color" %>
+    <%= form.color_field :color, class: "block mt-2 h-10 w-20 cursor-pointer" %>
+  </div>
+
+  <%= form.submit class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium cursor-pointer" %>
+<% end %>

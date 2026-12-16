@@ -1,0 +1,54 @@
+require "test_helper"
+
+class EntriesControllerTest < ActionDispatch::IntegrationTest
+  setup { sign_in_as users(:one) }
+
+  test "edit renders the editor frame" do
+    get edit_graph_entry_path(graphs(:pushups), Date.current.iso8601)
+    assert_response :success
+    assert_select "turbo-frame#entry_editor"
+  end
+
+  test "update creates an entry for a new day and replaces its square" do
+    assert_difference "Entry.count", 1 do
+      patch graph_entry_path(graphs(:pushups), Date.current.iso8601), params: { entry: { count: 5 } }, as: :turbo_stream
+    end
+
+    assert_response :success
+    assert_turbo_stream action: :replace, target: "graph_#{graphs(:pushups).id}_#{Date.current.iso8601}"
+    assert_equal 5, graphs(:pushups).entries.find_by(logged_on: Date.current).count
+  end
+
+  test "update changes the activity for an existing day" do
+    entry = entries(:yesterday_lifting)
+
+    assert_no_difference "Entry.count" do
+      patch graph_entry_path(graphs(:exercise), entry.logged_on.iso8601), params: { entry: { activity_id: activities(:cardio).id } }, as: :turbo_stream
+    end
+    assert_equal activities(:cardio), entry.reload.activity
+  end
+
+  test "update with an invalid count" do
+    patch graph_entry_path(graphs(:pushups), Date.current.iso8601), params: { entry: { count: 0 } }
+    assert_response :unprocessable_entity
+  end
+
+  test "destroy clears the day" do
+    entry = entries(:yesterday_pushups)
+
+    assert_difference "Entry.count", -1 do
+      delete graph_entry_path(graphs(:pushups), entry.logged_on.iso8601), as: :turbo_stream
+    end
+    assert_turbo_stream action: :replace, target: "graph_#{graphs(:pushups).id}_#{entry.logged_on.iso8601}"
+  end
+
+  test "an invalid date is not found" do
+    get edit_graph_entry_path(graphs(:pushups), "not-a-date")
+    assert_response :not_found
+  end
+
+  test "can't log on another user's graph" do
+    patch graph_entry_path(graphs(:reading), Date.current.iso8601), params: { entry: { count: 1 } }
+    assert_response :not_found
+  end
+end

@@ -1,0 +1,14 @@
+<% square_classes = "block size-3 rounded-sm outline-1 -outline-offset-1 outline-black/5" %>
+<% if date > Date.current %>
+  <div class="size-3"></div>
+<% elsif editable %>
+  <%= link_to "", edit_graph_entry_path(graph, date.iso8601),
+        id: square_id(graph, date),
+        title: square_title(date, entry),
+        aria: { label: square_title(date, entry) },
+        class: "#{square_classes} hover:outline-black/50",
+        style: "background-color: #{square_color(entry)}",
+        data: { turbo_frame: "entry_editor" } %>
+<% else %>
+  <%= tag.div id: square_id(graph, date), title: square_title(date, entry), class: square_classes, style: "background-color: #{square_color(entry)}" %>
+<% end %>
