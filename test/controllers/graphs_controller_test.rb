@@ -22,6 +22,18 @@ class GraphsControllerTest < ActionDispatch::IntegrationTest
     assert_select "##{"graph_#{graphs(:pushups).id}_#{Date.current.iso8601}"}"
   end
 
+  test "show opens today's form when today has no entry" do
+    get graph_path(graphs(:pushups))
+    assert_select "turbo-frame#entry_editor form[action=?]", graph_entry_path(graphs(:pushups), Date.current.iso8601)
+  end
+
+  test "show prompts to pick a day once today is logged" do
+    graphs(:pushups).entries.create!(logged_on: Date.current, count: 3)
+    get graph_path(graphs(:pushups))
+    assert_select "turbo-frame#entry_editor form", count: 0
+    assert_select "turbo-frame#entry_editor", text: /Click a square/
+  end
+
   test "can't see another user's graph" do
     get graph_path(graphs(:reading))
     assert_response :not_found

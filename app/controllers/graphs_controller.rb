@@ -7,6 +7,7 @@ class GraphsController < ApplicationController
 
   def show
     @calendar = ContributionCalendar.new(@graph)
+    @todays_entry = @graph.entries.new(logged_on: Date.current) unless @graph.entries.exists?(logged_on: Date.current)
   end
 
   def new

@@ -29,7 +29,11 @@
 
   <div class="mt-6 rounded-lg border border-gray-200 p-4">
     <%= turbo_frame_tag "entry_editor" do %>
-      <p class="text-gray-600">Click a square to log that day.</p>
+      <% if @todays_entry %>
+        <%= render "entries/editor", graph: @graph, entry: @todays_entry, notice: nil %>
+      <% else %>
+        <p class="text-gray-600">Click a square to log that day.</p>
+      <% end %>
     <% end %>
   </div>
 

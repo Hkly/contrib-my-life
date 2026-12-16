@@ -1,6 +1,6 @@
 <h2 class="font-semibold text-lg"><%= l(entry.logged_on, format: :long) %></h2>
 
-<% if notice = flash[:notice] %>
+<% if notice = local_assigns.fetch(:notice) { flash[:notice] } %>
   <p class="mt-2 text-green-600 text-sm font-medium" id="entry_notice"><%= notice %></p>
 <% end %>
 
