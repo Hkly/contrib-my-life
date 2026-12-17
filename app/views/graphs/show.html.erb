@@ -13,17 +13,6 @@
     </div>
   </div>
 
-  <% if @graph.mode_activity? && @graph.activities.any? %>
-    <ul class="mt-4 flex flex-wrap gap-4 text-sm text-gray-700" aria-label="Legend">
-      <% @graph.activities.each do |activity| %>
-        <li class="flex items-center gap-1.5">
-          <span class="size-3 rounded-sm" style="background-color: <%= activity.color %>"></span>
-          <%= activity.name %>
-        </li>
-      <% end %>
-    </ul>
-  <% end %>
-
   <div class="mt-4 card">
     <%= render "graphs/calendar", graph: @graph, calendar: @calendar, editable: true %>
   </div>

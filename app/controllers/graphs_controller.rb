@@ -2,7 +2,7 @@ class GraphsController < ApplicationController
   before_action :set_graph, only: %i[ show edit update destroy ]
 
   def index
-    @graphs = Current.user.graphs.order(:created_at)
+    @graphs = Current.user.graphs.order(:created_at).includes(:activities)
   end
 
   def show

@@ -12,4 +12,13 @@
     <% end %>
     <span class="ml-1">More</span>
   </div>
+<% elsif graph.activities.any? %>
+  <ul class="mt-2 flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-xs text-gray-600" aria-label="Legend">
+    <% graph.activities.each do |activity| %>
+      <li class="flex items-center gap-1.5">
+        <span class="size-3 rounded-sm outline-1 -outline-offset-1 outline-black/5" style="background-color: <%= activity.color %>"></span>
+        <%= activity.name %>
+      </li>
+    <% end %>
+  </ul>
 <% end %>

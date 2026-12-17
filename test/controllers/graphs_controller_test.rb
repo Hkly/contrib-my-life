@@ -16,6 +16,11 @@ class GraphsControllerTest < ActionDispatch::IntegrationTest
     assert_select "#graph_#{graphs(:reading).id}", count: 0
   end
 
+  test "index shows a legend of activities for activity graphs" do
+    get graphs_path
+    assert_select "#graph_#{graphs(:exercise).id} [aria-label=Legend] li", text: activities(:lifting).name
+  end
+
   test "show renders the calendar" do
     get graph_path(graphs(:pushups))
     assert_response :success
