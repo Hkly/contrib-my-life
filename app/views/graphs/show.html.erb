@@ -3,13 +3,13 @@
 <div class="w-full">
   <%= render "shared/flash" %>
 
-  <%= link_to "← All graphs", graphs_path, class: "text-sm text-gray-600 hover:text-gray-900" %>
+  <%= link_to "← All graphs", graphs_path, class: "text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100" %>
 
   <div class="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
     <h1 class="font-bold text-2xl sm:text-3xl"><%= @graph.name %></h1>
     <div class="flex items-center gap-4 text-sm">
       <%= link_to "Edit", edit_graph_path(@graph), class: "link" %>
-      <%= button_to "Delete", @graph, method: :delete, class: "link text-red-600 cursor-pointer", form: { data: { turbo_confirm: "Delete this graph and all of its entries?" } } %>
+      <%= button_to "Delete", @graph, method: :delete, class: "link text-red-600 dark:text-red-400 cursor-pointer", form: { data: { turbo_confirm: "Delete this graph and all of its entries?" } } %>
     </div>
   </div>
 
@@ -22,7 +22,7 @@
       <% if @todays_entry %>
         <%= render "entries/editor", graph: @graph, entry: @todays_entry, notice: nil %>
       <% else %>
-        <p class="text-gray-600">Click a square to log that day.</p>
+        <p class="text-gray-600 dark:text-gray-400">Click a square to log that day.</p>
       <% end %>
     <% end %>
   </div>
@@ -35,9 +35,9 @@
       </div>
 
       <% if @graph.activities.empty? %>
-        <p class="mt-3 text-gray-600">Add activities (for example "Lifting" or "Cardio") to start logging days.</p>
+        <p class="mt-3 text-gray-600 dark:text-gray-400">Add activities (for example "Lifting" or "Cardio") to start logging days.</p>
       <% else %>
-        <ul class="mt-3 card py-0 sm:py-0 divide-y divide-gray-200">
+        <ul class="mt-3 card py-0 sm:py-0 divide-y divide-gray-200 dark:divide-gray-800">
           <% @graph.activities.each do |activity| %>
             <li id="<%= dom_id(activity) %>" class="flex items-center justify-between py-2">
               <span class="flex items-center gap-2">
@@ -46,7 +46,7 @@
               </span>
               <span class="flex items-center gap-4 text-sm">
                 <%= link_to "Edit", edit_graph_activity_path(@graph, activity), class: "link" %>
-                <%= button_to "Delete", graph_activity_path(@graph, activity), method: :delete, class: "link text-red-600 cursor-pointer", form: { data: { turbo_confirm: "Delete this activity? Days logged with it will be cleared." } } %>
+                <%= button_to "Delete", graph_activity_path(@graph, activity), method: :delete, class: "link text-red-600 dark:text-red-400 cursor-pointer", form: { data: { turbo_confirm: "Delete this activity? Days logged with it will be cleared." } } %>
               </span>
             </li>
           <% end %>

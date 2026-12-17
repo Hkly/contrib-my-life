@@ -3,6 +3,8 @@ class User < ApplicationRecord
   has_many :sessions, dependent: :destroy
   has_many :graphs, dependent: :destroy
 
+  enum :theme, { system: "system", light: "light", dark: "dark" }, prefix: true, validate: true
+
   normalizes :email_address, with: ->(e) { e.strip.downcase }
   # Browsers report IANA names ("America/Los_Angeles"); prefer the Rails name so time_zone_select can preselect it.
   normalizes :time_zone, with: ->(tz) { tz.blank? ? "UTC" : ActiveSupport::TimeZone::MAPPING.key(tz.strip) || tz.strip }

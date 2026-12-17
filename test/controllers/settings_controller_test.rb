@@ -26,4 +26,25 @@ class SettingsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
     assert_equal "UTC", users(:one).reload.time_zone
   end
+
+  test "update changes the theme and the page uses it" do
+    sign_in_as users(:one)
+    get edit_settings_path
+    assert_select "html[data-theme=system]"
+
+    patch settings_path, params: { user: { theme: "dark" } }
+    assert_redirected_to edit_settings_path
+    assert_equal "dark", users(:one).reload.theme
+
+    follow_redirect!
+    assert_select "html[data-theme=dark]"
+    assert_select "input[type=radio][name='user[theme]'][value=dark][checked]"
+  end
+
+  test "update rejects an unknown theme" do
+    sign_in_as users(:one)
+    patch settings_path, params: { user: { theme: "neon" } }
+    assert_response :unprocessable_entity
+    assert_equal "system", users(:one).reload.theme
+  end
 end

@@ -11,8 +11,21 @@
     <div class="my-5">
       <%= form.label :time_zone %>
       <%= form.time_zone_select :time_zone, ActiveSupport::TimeZone.us_zones, {}, class: "input mt-2" %>
-      <p class="mt-2 text-sm text-gray-600">Your graphs use this to decide what day "today" is.</p>
+      <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Your graphs use this to decide what day "today" is.</p>
     </div>
+
+    <fieldset class="my-5">
+      <legend>Theme</legend>
+      <div class="mt-2 grid grid-cols-3 gap-2">
+        <% User.themes.each_key do |theme| %>
+          <%= form.label :theme, value: theme, class: "flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm font-medium has-checked:border-blue-600 has-checked:ring-1 has-checked:ring-blue-600 dark:border-gray-700 dark:bg-gray-900 dark:has-checked:border-blue-500 dark:has-checked:ring-blue-500" do %>
+            <%= form.radio_button :theme, theme, class: "accent-blue-600" %>
+            <%= theme.humanize %>
+          <% end %>
+        <% end %>
+      </div>
+      <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">System matches your device's light or dark setting.</p>
+    </fieldset>
 
     <%= form.submit "Save settings", class: "btn-primary" %>
   <% end %>

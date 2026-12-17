@@ -1,5 +1,5 @@
 module GraphsHelper
-  EMPTY_SQUARE_COLOR = "#ebedf0"
+  EMPTY_SQUARE_COLORS = { light: "#ebedf0", dark: "#2d333b" }.freeze
   # Share of the graph color mixed into the empty color for count levels 1 through 4.
   LEVEL_WEIGHTS = [ 0, 0.4, 0.6, 0.8, 1.0 ].freeze
 
@@ -12,13 +12,15 @@ module GraphsHelper
   end
 
   def square_color(graph, day)
-    return EMPTY_SQUARE_COLOR unless day.entry
+    return level_color(graph, 0) unless day.entry
 
     graph.mode_count? ? level_color(graph, day.level) : day.entry.color
   end
 
+  # Count levels blend into the theme's empty color, so light-dark() picks the right shade for the active theme.
   def level_color(graph, level)
-    mix_colors(graph.color, EMPTY_SQUARE_COLOR, LEVEL_WEIGHTS.fetch(level))
+    light, dark = EMPTY_SQUARE_COLORS.values_at(:light, :dark).map { |base| mix_colors(graph.color, base, LEVEL_WEIGHTS.fetch(level)) }
+    "light-dark(#{light}, #{dark})"
   end
 
   def square_title(day)

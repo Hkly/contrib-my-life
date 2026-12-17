@@ -1,4 +1,4 @@
-<% square_classes = "block size-3 rounded-sm outline-1 -outline-offset-1 outline-black/5" %>
+<% square_classes = "block size-3 rounded-sm outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10" %>
 <% if day.future? %>
   <div class="size-3"></div>
 <% elsif editable %>
@@ -6,7 +6,7 @@
         id: square_id(graph, day.date),
         title: square_title(day),
         aria: { label: square_title(day) },
-        class: "#{square_classes} hover:outline-black/50",
+        class: "#{square_classes} hover:outline-black/50 dark:hover:outline-white/60",
         style: "background-color: #{square_color(graph, day)}",
         data: { turbo_frame: "entry_editor", level: day.level } %>
 <% else %>
