@@ -3,7 +3,7 @@
 
   <div class="my-5">
     <%= form.label :name %>
-    <%= form.text_field :name, required: true, autofocus: true, placeholder: "Exercise", class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-full" %>
+    <%= form.text_field :name, required: true, autofocus: true, placeholder: "Exercise", class: "input mt-2" %>
   </div>
 
   <% if graph.new_record? %>
@@ -27,5 +27,5 @@
     <%= form.color_field :color, class: "block mt-2 h-10 w-20 cursor-pointer" %>
   </div>
 
-  <%= form.submit class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-medium cursor-pointer" %>
+  <%= form.submit class: "btn-primary" %>
 <% end %>

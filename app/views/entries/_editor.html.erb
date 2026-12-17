@@ -4,13 +4,13 @@
 <% end %>
 
 <% if notice = local_assigns.fetch(:notice) { flash[:notice] } %>
-  <p class="mt-2 text-green-600 text-sm font-medium" id="entry_notice"><%= notice %></p>
+  <p class="mb-2 text-green-600 text-sm font-medium" id="entry_notice"><%= notice %></p>
 <% end %>
 
 <% if graph.mode_activity? && graph.activities.empty? %>
-  <p class="mt-2 text-gray-600">
+  <p class="text-gray-600">
     This graph has no activities yet.
-    <%= link_to "Add an activity", new_graph_activity_path(graph), class: "underline hover:no-underline", data: { turbo_frame: "_top" } %>
+    <%= link_to "Add an activity", new_graph_activity_path(graph), class: "link", data: { turbo_frame: "_top" } %>
     to start logging.
   </p>
 <% else %>
@@ -18,27 +18,30 @@
     <%= render "shared/errors", record: entry %>
 
     <% if graph.mode_count? %>
-      <div class="my-3">
-        <%= form.label :count, "How many?" %>
-        <%= form.number_field :count, min: 1, step: 1, required: true, autofocus: !compact, class: "block shadow-sm rounded-md border border-gray-400 focus:outline-blue-600 px-3 py-2 mt-2 w-32" %>
+      <%= form.label :count, "How many?", class: "block text-sm text-gray-600" %>
+      <div class="mt-1.5 flex gap-2">
+        <%= form.number_field :count, min: 1, step: 1, required: true, inputmode: "numeric", autofocus: !compact, class: "input w-28" %>
+        <%= form.submit "Save", class: "btn-primary" %>
       </div>
     <% else %>
-      <fieldset class="my-3">
-        <legend>What did you do?</legend>
-        <% graph.activities.each do |activity| %>
-          <label class="mt-2 flex items-center gap-2">
-            <%= form.radio_button :activity_id, activity.id, required: true %>
-            <span class="size-3 rounded-sm" style="background-color: <%= activity.color %>"></span>
-            <%= activity.name %>
-          </label>
-        <% end %>
+      <fieldset>
+        <legend class="text-sm text-gray-600">What did you do?</legend>
+        <div class="mt-1.5 flex flex-wrap gap-2">
+          <% graph.activities.each do |activity| %>
+            <% selected = entry.persisted? && entry.activity_id == activity.id %>
+            <%= form.button type: "submit", name: "entry[activity_id]", value: activity.id, aria: { pressed: selected },
+                  class: [ "inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-medium cursor-pointer",
+                           selected ? "border-gray-900 bg-gray-900 text-white" : "border-gray-300 bg-white hover:bg-gray-50 active:bg-gray-100" ] do %>
+              <span class="size-3 rounded-full ring-1 ring-black/10" style="background-color: <%= activity.color %>"></span>
+              <%= activity.name %>
+            <% end %>
+          <% end %>
+        </div>
       </fieldset>
     <% end %>
-
-    <%= form.submit "Save", class: "rounded-md px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-medium cursor-pointer" %>
   <% end %>
 <% end %>
 
 <% if entry.persisted? %>
-  <%= button_to "Clear day", graph_entry_path(graph, entry.logged_on.iso8601), method: :delete, class: "mt-3 text-sm underline hover:no-underline text-red-600 cursor-pointer" %>
+  <%= button_to "Clear day", graph_entry_path(graph, entry.logged_on.iso8601), method: :delete, class: "mt-3 text-sm text-gray-500 underline underline-offset-2 hover:text-red-600 cursor-pointer" %>
 <% end %>

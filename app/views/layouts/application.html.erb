@@ -23,27 +23,35 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <header class="border-b border-gray-200">
-      <nav class="container mx-auto px-5 py-3 flex items-center justify-between">
-        <%= link_to "Contrib My Life", root_path, class: "font-bold text-lg" %>
+  <body class="min-h-screen bg-gray-50 text-gray-900 antialiased">
+    <header class="bg-white border-b border-gray-200">
+      <nav class="mx-auto max-w-4xl px-4 h-14 flex items-center justify-between gap-3">
+        <%= link_to "Contrib My Life", root_path, class: "min-w-0 font-bold truncate" %>
 
-        <div class="flex items-center gap-4 text-sm">
+        <div class="flex shrink-0 items-center gap-0.5 sm:gap-1 text-sm font-medium">
           <% if authenticated? %>
-            <%= link_to "Today", today_path, class: "underline hover:no-underline" %>
-            <%= link_to "Graphs", graphs_path, class: "underline hover:no-underline" %>
-            <span class="text-gray-600"><%= Current.user.email_address %></span>
-            <%= link_to "Settings", edit_settings_path, class: "underline hover:no-underline" %>
-            <%= button_to "Sign out", session_path, method: :delete, class: "underline hover:no-underline cursor-pointer" %>
+            <%= nav_link_to "Today", today_path, active: controller_name == "today" %>
+            <%= nav_link_to "Graphs", graphs_path, active: controller_name.in?(%w[ graphs activities entries ]) %>
+
+            <details class="relative">
+              <summary class="list-none cursor-pointer rounded-md p-1.5 text-gray-600 hover:bg-gray-100 hover:text-gray-900 [&::-webkit-details-marker]:hidden" aria-label="Account menu">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5" aria-hidden="true"><path d="M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 8a7 7 0 1 1 14 0H3Z" /></svg>
+              </summary>
+              <div class="absolute right-0 z-10 mt-2 w-60 rounded-xl border border-gray-200 bg-white p-1.5 shadow-lg">
+                <p class="truncate px-3 py-2 text-gray-500 font-normal"><%= Current.user.email_address %></p>
+                <%= link_to "Settings", edit_settings_path, class: "block rounded-md px-3 py-2 hover:bg-gray-100" %>
+                <%= button_to "Sign out", session_path, method: :delete, class: "block w-full rounded-md px-3 py-2 text-left hover:bg-gray-100 cursor-pointer" %>
+              </div>
+            </details>
           <% else %>
-            <%= link_to "Sign in", new_session_path, class: "underline hover:no-underline" %>
-            <%= link_to "Sign up", new_registration_path, class: "underline hover:no-underline" %>
+            <%= nav_link_to "Sign in", new_session_path %>
+            <%= nav_link_to "Sign up", new_registration_path %>
           <% end %>
         </div>
       </nav>
     </header>
 
-    <main class="container mx-auto mt-28 px-5 flex">
+    <main class="mx-auto max-w-4xl px-4 py-6 sm:py-10">
       <%= yield %>
     </main>
   </body>
