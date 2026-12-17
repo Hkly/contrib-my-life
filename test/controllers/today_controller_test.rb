@@ -19,6 +19,18 @@ class TodayControllerTest < ActionDispatch::IntegrationTest
     assert_select "turbo-frame#today_graph_#{graphs(:pushups).id} form[action=?]", graph_entry_path(graphs(:pushups), Date.current.iso8601)
   end
 
+  test "count graphs autosave with stepper buttons instead of a Save button" do
+    sign_in_as users(:one)
+
+    get root_path
+
+    assert_select "turbo-frame#today_graph_#{graphs(:pushups).id} form[data-controller=count-autosave]" do
+      assert_select "button[aria-label=Decrease]"
+      assert_select "button[aria-label=Increase]"
+      assert_select "[type=submit]", count: 0
+    end
+  end
+
   test "prompts to create a graph when there are none" do
     sign_in_as users(:two)
     users(:two).graphs.destroy_all

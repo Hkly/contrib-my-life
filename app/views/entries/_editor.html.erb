@@ -14,14 +14,19 @@
     to start logging.
   </p>
 <% else %>
-  <%= form_with model: entry, url: graph_entry_path(graph, entry.logged_on.iso8601), method: :patch, namespace: dom_id(graph), class: "contents" do |form| %>
+  <%= form_with model: entry, url: graph_entry_path(graph, entry.logged_on.iso8601), method: :patch, namespace: dom_id(graph), class: "block",
+        data: graph.mode_count? ? { controller: "count-autosave" } : {} do |form| %>
     <%= render "shared/errors", record: entry %>
 
     <% if graph.mode_count? %>
       <%= form.label :count, "How many?", class: "block text-sm text-gray-600" %>
-      <div class="mt-1.5 flex gap-2">
-        <%= form.number_field :count, min: 1, step: 1, required: true, inputmode: "numeric", autofocus: !compact, class: "input w-28" %>
-        <%= form.submit "Save", class: "btn-primary" %>
+      <div class="mt-1.5 flex items-center gap-2">
+        <% stepper_class = "inline-flex size-11 items-center justify-center rounded-lg border border-gray-300 bg-white text-xl font-medium text-gray-700 hover:bg-gray-50 active:bg-gray-100 cursor-pointer select-none touch-manipulation" %>
+        <button type="button" class="<%= stepper_class %>" aria-label="Decrease" data-action="count-autosave#decrement">−</button>
+        <%= form.number_field :count, min: 1, step: 1, required: true, inputmode: "numeric", pattern: "[0-9]*", autofocus: !compact,
+              class: "input input-no-spinner w-20 text-center", data: { count_autosave_target: "input", action: "change->count-autosave#save keydown.enter->count-autosave#save:prevent" } %>
+        <button type="button" class="<%= stepper_class %>" aria-label="Increase" data-action="count-autosave#increment">+</button>
+        <span class="text-sm text-gray-500" aria-live="polite" data-count-autosave-target="status"></span>
       </div>
     <% else %>
       <fieldset>

@@ -10,6 +10,17 @@
     @apply block w-full rounded-lg border border-gray-300 bg-white shadow-sm px-3 py-2.5 text-base focus:outline-2 focus:outline-blue-600;
   }
 
+  .input-no-spinner {
+    appearance: textfield;
+    -moz-appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+
   .link {
     @apply underline underline-offset-2 hover:no-underline;
   }
