@@ -23,5 +23,8 @@ module ContribMyLife
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+
+    # Off until an email provider is configured, so "Forgot password?" doesn't promise an email that never arrives.
+    config.x.password_resets_enabled = false
   end
 end

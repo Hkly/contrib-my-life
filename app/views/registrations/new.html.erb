@@ -19,6 +19,9 @@
 
     <div class="my-5">
       <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Choose a password (at least 8 characters)", maxlength: 72, class: "input mt-2" %>
+      <% unless password_resets_enabled? %>
+        <%= render "shared/password_reset_unavailable_hint" %>
+      <% end %>
     </div>
 
     <div class="my-5">

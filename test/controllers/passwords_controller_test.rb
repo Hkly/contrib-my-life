@@ -60,7 +60,41 @@ class PasswordsControllerTest < ActionDispatch::IntegrationTest
     assert_notice "Passwords did not match"
   end
 
+  test "new explains that resets aren't available when disabled" do
+    with_password_resets_disabled do
+      get new_password_path
+      assert_select "#password_reset_unavailable"
+      assert_select "form[action=?]", passwords_path, count: 0
+    end
+  end
+
+  test "create sends no mail when disabled" do
+    with_password_resets_disabled do
+      post passwords_path, params: { email_address: @user.email_address }
+      assert_enqueued_emails 0
+      assert_redirected_to new_password_path
+    end
+  end
+
+  test "sign in and sign up show a hint instead of the reset link when disabled" do
+    with_password_resets_disabled do
+      get new_session_path
+      assert_select "a[href=?]", new_password_path, count: 0
+      assert_select "#password_reset_hint"
+
+      get new_registration_path
+      assert_select "#password_reset_hint"
+    end
+  end
+
   private
+    def with_password_resets_disabled
+      Rails.configuration.x.password_resets_enabled = false
+      yield
+    ensure
+      Rails.configuration.x.password_resets_enabled = true
+    end
+
     def assert_notice(text)
       assert_select "div", /#{text}/
     end
