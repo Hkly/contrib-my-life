@@ -19,10 +19,6 @@
   </div>
 <% end %>
 
-<% if notice = local_assigns.fetch(:notice) { flash[:notice] } %>
-  <p class="mb-2 text-green-600 dark:text-green-400 text-sm font-medium" id="entry_notice"><%= notice %></p>
-<% end %>
-
 <% if graph.mode_activity? && graph.activities.empty? %>
   <p class="text-gray-600 dark:text-gray-400">
     This graph has no activities yet.

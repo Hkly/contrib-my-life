@@ -86,7 +86,8 @@ class EntriesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "turbo-frame#today_graph_#{graph.id}", text: /Logged: 7/
-    assert_select "#entry_notice", "Saved."
+    assert_select "turbo-frame turbo-stream[action=update][target=toasts]"
+    assert_includes response.body, "Saved."
   end
 
   test "invalid update from a Today card re-renders the card with errors" do
@@ -103,6 +104,7 @@ class EntriesControllerTest < ActionDispatch::IntegrationTest
     delete graph_entry_path(graph, Date.current.iso8601), headers: { "Turbo-Frame" => "today_graph_#{graph.id}" }
 
     assert_select "turbo-frame#today_graph_#{graph.id}", text: /Not logged yet/
-    assert_select "#entry_notice", "Cleared."
+    assert_select "turbo-frame turbo-stream[action=update][target=toasts]"
+    assert_includes response.body, "Cleared."
   end
 end

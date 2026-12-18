@@ -1,0 +1,6 @@
+<% if alert = flash[:alert] %>
+  <%= render "shared/toast", message: alert, type: :alert %>
+<% end %>
+<% if notice = flash[:notice] %>
+  <%= render "shared/toast", message: notice, type: :notice %>
+<% end %>

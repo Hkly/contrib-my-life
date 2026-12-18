@@ -16,7 +16,12 @@
     </div>
 
     <div class="mt-4">
-      <%= render "entries/editor", graph: graph, entry: entry, compact: true, notice: local_assigns[:notice] %>
+      <%= render "entries/editor", graph: graph, entry: entry, compact: true %>
     </div>
   </article>
+
+  <%# Frame responses can't reach outside the frame, so this stream moves the notice into the toast area. %>
+  <% if notice = local_assigns[:notice] %>
+    <%= turbo_stream.update "toasts", partial: "shared/toast", locals: { message: notice, type: :notice } %>
+  <% end %>
 <% end %>

@@ -1,2 +1,3 @@
 <%= turbo_stream.update calendar_grid_id(@graph), partial: "graphs/calendar_days", locals: { graph: @graph, calendar: ContributionCalendar.new(@graph), editable: true } %>
 <%= turbo_stream.update "entry_editor", partial: "entries/editor", locals: { graph: @graph, entry: @entry } %>
+<%= turbo_stream.update "toasts", partial: "shared/toasts" %>
