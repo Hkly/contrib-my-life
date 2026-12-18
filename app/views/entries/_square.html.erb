@@ -6,7 +6,7 @@
         id: square_id(graph, day.date),
         title: square_title(day),
         aria: { label: square_title(day) },
-        class: "#{square_classes} hover:outline-black/50 dark:hover:outline-white/60",
+        class: "#{square_classes} hover:outline-black/50 dark:hover:outline-white/60 data-selected:outline-2 data-selected:outline-offset-1 data-selected:outline-gray-900 dark:data-selected:outline-gray-100",
         style: "background-color: #{square_color(graph, day)}",
         data: { turbo_frame: "entry_editor", level: day.level } %>
 <% else %>

@@ -1,6 +1,22 @@
 <% compact = local_assigns.fetch(:compact, false) %>
 <% unless compact %>
-  <h2 class="font-semibold text-lg"><%= l(entry.logged_on, format: :long) %></h2>
+  <% day_nav_class = "inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-gray-300 dark:border-gray-700 text-lg touch-manipulation" %>
+  <div class="mb-3 flex items-center justify-between gap-2" data-controller="selected-square" data-selected-square-square-id-value="<%= square_id(graph, entry.logged_on) %>">
+    <%= link_to "←", edit_graph_entry_path(graph, entry.logged_on.prev_day.iso8601), id: "previous_day", title: "Previous day", aria: { label: "Previous day" },
+          class: "#{day_nav_class} bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 active:bg-gray-100 dark:active:bg-gray-600" %>
+    <div class="text-center">
+      <h2 class="font-semibold text-lg"><%= l(entry.logged_on, format: :long) %></h2>
+      <% if entry.logged_on == Date.current %>
+        <p id="entry_today_label" class="text-sm text-gray-500 dark:text-gray-400">Today</p>
+      <% end %>
+    </div>
+    <% if entry.logged_on < Date.current %>
+      <%= link_to "→", edit_graph_entry_path(graph, entry.logged_on.next_day.iso8601), id: "next_day", title: "Next day", aria: { label: "Next day" },
+            class: "#{day_nav_class} bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 active:bg-gray-100 dark:active:bg-gray-600" %>
+    <% else %>
+      <span id="next_day" class="<%= day_nav_class %> text-gray-300 dark:text-gray-600" aria-disabled="true" title="Next day">→</span>
+    <% end %>
+  </div>
 <% end %>
 
 <% if notice = local_assigns.fetch(:notice) { flash[:notice] } %>

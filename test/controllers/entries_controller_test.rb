@@ -9,6 +9,22 @@ class EntriesControllerTest < ActionDispatch::IntegrationTest
     assert_select "turbo-frame#entry_editor"
   end
 
+  test "edit links to the previous and next days" do
+    graph = graphs(:pushups)
+    get edit_graph_entry_path(graph, 3.days.ago.to_date.iso8601)
+    assert_select "a#previous_day[href=?]", edit_graph_entry_path(graph, 4.days.ago.to_date.iso8601)
+    assert_select "a#next_day[href=?]", edit_graph_entry_path(graph, 2.days.ago.to_date.iso8601)
+    assert_select "[data-controller=selected-square][data-selected-square-square-id-value=?]", "graph_#{graph.id}_#{3.days.ago.to_date.iso8601}"
+    assert_select "#entry_today_label", count: 0
+  end
+
+  test "edit disables the next day link on today" do
+    get edit_graph_entry_path(graphs(:pushups), Date.current.iso8601)
+    assert_select "a#next_day", count: 0
+    assert_select "span#next_day[aria-disabled=true]"
+    assert_select "#entry_today_label", text: "Today"
+  end
+
   test "update creates an entry for a new day and replaces its square" do
     assert_difference "Entry.count", 1 do
       patch graph_entry_path(graphs(:pushups), Date.current.iso8601), params: { entry: { count: 5 } }, as: :turbo_stream
