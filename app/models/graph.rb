@@ -14,6 +14,7 @@ class Graph < ApplicationRecord
   validates :name, presence: true
   validate :emoji_is_single_emoji
 
+  normalizes :name, with: ->(name) { name.strip }
   normalizes :emoji, with: ->(emoji) { emoji.strip.presence }
 
   def display_name

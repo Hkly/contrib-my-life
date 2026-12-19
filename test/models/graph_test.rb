@@ -35,6 +35,10 @@ class GraphTest < ActiveSupport::TestCase
     end
   end
 
+  test "strips spaces around the name" do
+    assert_equal "Exercise", Graph.new(name: "  Exercise ").name
+  end
+
   test "display name puts the emoji before the name" do
     graph = Graph.new(name: "Exercise", emoji: "🏋️")
     assert_equal "🏋️ Exercise", graph.display_name
