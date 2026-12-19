@@ -11,5 +11,8 @@
     <%= form.color_field :color, value: activity.color.presence || graph.color, class: "block mt-2 h-10 w-20 cursor-pointer" %>
   </div>
 
-  <%= form.submit class: "btn-primary" %>
+  <div class="flex items-center gap-4">
+    <%= form.submit class: "btn-primary" %>
+    <%= link_to "Cancel", graph, class: "link" %>
+  </div>
 <% end %>

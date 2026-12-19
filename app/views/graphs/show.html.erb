@@ -1,14 +1,11 @@
 <% content_for :title, @graph.name %>
 
 <div class="w-full">
-  <%= link_to "← All graphs", graphs_path, class: "text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100" %>
+  <%= back_link_to "All graphs", graphs_path %>
 
   <div class="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
     <h1 class="font-bold text-2xl sm:text-3xl"><%= @graph.name %></h1>
-    <div class="flex items-center gap-4 text-sm">
-      <%= link_to "Edit", edit_graph_path(@graph), class: "link" %>
-      <%= button_to "Delete", @graph, method: :delete, class: "link text-red-600 dark:text-red-400 cursor-pointer", form: { data: { turbo_confirm: "Delete this graph and all of its entries?" } } %>
-    </div>
+    <%= link_to "Edit", edit_graph_path(@graph), class: "link text-sm" %>
   </div>
 
   <div class="mt-4 card">
@@ -29,7 +26,7 @@
     <section class="mt-8">
       <div class="flex items-center justify-between">
         <h2 class="font-bold text-xl">Activities</h2>
-        <%= link_to "Add activity", new_graph_activity_path(@graph), class: "link text-sm" %>
+        <%= add_link_to "Add activity", new_graph_activity_path(@graph) %>
       </div>
 
       <% if @graph.activities.empty? %>
@@ -44,7 +41,7 @@
               </span>
               <span class="flex items-center gap-4 text-sm">
                 <%= link_to "Edit", edit_graph_activity_path(@graph, activity), class: "link" %>
-                <%= button_to "Delete", graph_activity_path(@graph, activity), method: :delete, class: "link text-red-600 dark:text-red-400 cursor-pointer", form: { data: { turbo_confirm: "Delete this activity? Days logged with it will be cleared." } } %>
+                <%= button_to "Delete", graph_activity_path(@graph, activity), method: :delete, class: "link text-red-600 dark:text-red-400 cursor-pointer", form: { data: { confirm_button: "Delete activity", turbo_confirm: "Delete this activity? Days logged with it will be cleared." } } %>
               </span>
             </li>
           <% end %>

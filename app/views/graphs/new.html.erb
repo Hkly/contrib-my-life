@@ -1,7 +1,7 @@
 <% content_for :title, "New graph" %>
 
 <div class="mx-auto max-w-xl">
-  <h1 class="font-bold text-2xl sm:text-3xl">New graph</h1>
+  <%= back_link_to "All graphs", graphs_path %>
+  <h1 class="mt-2 font-bold text-2xl sm:text-3xl">New graph</h1>
   <%= render "form", graph: @graph %>
-  <%= link_to "Back to graphs", graphs_path, class: "mt-6 inline-block link" %>
 </div>

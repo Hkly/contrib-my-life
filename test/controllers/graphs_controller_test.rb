@@ -77,6 +77,14 @@ class GraphsControllerTest < ActionDispatch::IntegrationTest
     assert graphs(:pushups).mode_count?
   end
 
+  test "the delete button is on the edit page, not the graph page" do
+    get graph_path(graphs(:pushups))
+    assert_select "form[action=?] button", graph_path(graphs(:pushups)), count: 0
+
+    get edit_graph_path(graphs(:pushups))
+    assert_select "form[action=?] button", graph_path(graphs(:pushups)), text: "Delete graph"
+  end
+
   test "destroy" do
     assert_difference "Graph.count", -1 do
       delete graph_path(graphs(:pushups))
