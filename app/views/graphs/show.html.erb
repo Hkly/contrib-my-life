@@ -34,14 +34,14 @@
       <% else %>
         <ul class="mt-3 card py-0 sm:py-0 divide-y divide-gray-200 dark:divide-gray-800">
           <% @graph.activities.each do |activity| %>
-            <li id="<%= dom_id(activity) %>" class="flex items-center justify-between py-2">
+            <li id="<%= dom_id(activity) %>" class="flex items-center justify-between py-1 sm:py-0">
               <span class="flex items-center gap-2">
                 <span class="size-4 rounded-sm" style="background-color: <%= activity.color %>"></span>
                 <%= activity.name %>
               </span>
               <span class="flex items-center gap-4 text-sm">
-                <%= link_to "Edit", edit_graph_activity_path(@graph, activity), class: "link" %>
-                <%= button_to "Delete", graph_activity_path(@graph, activity), method: :delete, class: "link text-red-600 dark:text-red-400 cursor-pointer", form: { data: { confirm_button: "Delete activity", turbo_confirm: "Delete this activity? Days logged with it will be cleared." } } %>
+                <%= link_to "Edit", edit_graph_activity_path(@graph, activity), class: "link inline-block py-2.5 sm:py-2" %>
+                <%= button_to "Delete", graph_activity_path(@graph, activity), method: :delete, class: "link py-2.5 text-red-600 dark:text-red-400 cursor-pointer sm:py-2", form: { data: { confirm_button: "Delete activity", turbo_confirm: "Delete this activity? Days logged with it will be cleared." } } %>
               </span>
             </li>
           <% end %>
