@@ -1,7 +1,7 @@
 <%# One row per graph. On phones: the name and the last few days, then today's controls below.
-    On wider screens: the name with the last few days under it, and today's controls on the right. %>
-<div class="flex flex-col gap-2 border-t border-gray-200 py-3 dark:border-gray-800 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-  <div class="flex min-w-0 items-center justify-between gap-3 sm:flex-1 sm:flex-col sm:items-start sm:gap-1.5">
+    From 520px wide: the name with the last few days under it, and today's controls on the right. %>
+<div class="flex flex-col gap-2 border-t border-gray-200 py-3 dark:border-gray-800 xs:flex-row xs:items-center xs:justify-between xs:gap-4">
+  <div class="flex min-w-0 items-center justify-between gap-3 xs:flex-1 xs:flex-col xs:items-start xs:gap-1.5">
     <%= link_to graph.display_name, graph, title: graph.display_name, class: "min-w-0 max-w-full truncate font-semibold hover:underline", data: { turbo_frame: "_top" } %>
     <div class="flex shrink-0 gap-1" role="img" aria-label="Last <%= TodayHelper::COMPACT_RECENT_DAYS %> days">
       <% compact_recent_days(graph).each do |day| %>
@@ -10,7 +10,7 @@
     </div>
   </div>
 
-  <div class="min-w-0 sm:shrink-0">
+  <div class="min-w-0 xs:shrink-0">
     <% if graph.mode_activity? && graph.activities.empty? %>
       <%= link_to "Add an activity", new_graph_activity_path(graph), class: "link text-sm", data: { turbo_frame: "_top" } %>
     <% else %>
@@ -19,7 +19,7 @@
         <%= render "shared/errors", record: entry %>
 
         <% if graph.mode_count? %>
-          <div class="flex items-center gap-2 sm:justify-end">
+          <div class="flex items-center gap-2 xs:justify-end">
             <span class="text-sm text-gray-500 empty:hidden dark:text-gray-400" aria-live="polite" data-count-autosave-target="status"></span>
             <%= form.number_field :count, min: 0, step: 1, inputmode: "numeric", pattern: "[0-9]*", placeholder: "–",
                   aria: { label: "How many? Leave empty to clear." },
@@ -29,7 +29,7 @@
           <% shown, more = compact_activity_choices(graph, entry) %>
           <% pill_class = "inline-flex max-w-32 shrink-0 items-center gap-1 rounded-full border px-2 py-1.5 text-sm font-medium cursor-pointer" %>
           <% unselected_class = "border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 active:bg-gray-100 dark:active:bg-gray-600" %>
-          <div class="flex flex-wrap items-center gap-1 sm:flex-nowrap sm:justify-end" role="group" aria-label="What did you do?">
+          <div class="flex flex-wrap items-center gap-1 xs:flex-nowrap xs:justify-end" role="group" aria-label="What did you do?">
             <% shown.each do |activity| %>
               <% selected = entry.persisted? && entry.activity_id == activity.id %>
               <%# The selected activity clears the day. Its _method comes after the form's hidden one, so it wins. %>
