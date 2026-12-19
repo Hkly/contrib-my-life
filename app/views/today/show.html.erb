@@ -9,8 +9,8 @@
 
     <% if @graphs.any? %>
       <div class="mt-1 flex shrink-0 rounded-lg border border-gray-300 p-0.5 text-sm dark:border-gray-700" role="group" aria-label="Layout">
-        <% User.today_layouts.each_key do |layout| %>
-          <%= button_to today_layout_path, method: :patch, params: { today_layout: layout }, aria: { pressed: Current.user.today_layout == layout, label: layout.capitalize }, title: layout.capitalize,
+        <% TodayHelper::LAYOUTS.each do |layout| %>
+          <%= button_to today_layout_path, method: :patch, params: { today_layout: layout }, aria: { pressed: today_layout == layout, label: layout.capitalize }, title: layout.capitalize,
                 class: "rounded-md p-1.5 cursor-pointer text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100 aria-pressed:bg-gray-900 aria-pressed:text-white dark:aria-pressed:bg-gray-100 dark:aria-pressed:text-gray-900" do %>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="size-5" aria-hidden="true">
               <% if layout == "cards" %>
@@ -32,7 +32,7 @@
       to start tracking a habit.
     </p>
   <% else %>
-    <div class="<%= Current.user.today_layout_compact? ? "card mt-6 py-1 sm:py-1 [&>:first-child>div]:border-t-0" : "mt-8 space-y-6" %>">
+    <div class="<%= today_layout_compact? ? "card mt-6 py-1 sm:py-1 [&>:first-child>div]:border-t-0" : "mt-8 space-y-6" %>">
       <% @graphs.each do |graph| %>
         <%= render "today/card", graph: graph, entry: @entries_by_graph_id[graph.id] || graph.entries.new(logged_on: Date.current) %>
       <% end %>

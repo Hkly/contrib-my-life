@@ -1,5 +1,5 @@
-<%= turbo_frame_tag dom_id(graph, :today), class: Current.user.today_layout_compact? ? "contents" : "block" do %>
-  <% if Current.user.today_layout_compact? %>
+<%= turbo_frame_tag dom_id(graph, :today), class: today_layout_compact? ? "contents" : "block" do %>
+  <% if today_layout_compact? %>
     <%= render "today/compact_row", graph: graph, entry: entry %>
   <% else %>
     <article class="card">

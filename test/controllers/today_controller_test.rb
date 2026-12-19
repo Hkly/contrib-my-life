@@ -60,15 +60,18 @@ class TodayControllerTest < ActionDispatch::IntegrationTest
 
     patch today_layout_path, params: { today_layout: "compact" }
     assert_redirected_to today_path
-    assert users(:one).reload.today_layout_compact?
+    assert_equal "compact", cookies[:today_layout]
 
     patch today_layout_path, params: { today_layout: "bogus" }
-    assert users(:one).reload.today_layout_compact?
+    assert_equal "compact", cookies[:today_layout]
+
+    get root_path
+    assert_select "button[aria-pressed=true][aria-label=Compact]"
   end
 
   test "compact layout shows one row per graph with only today's controls" do
-    users(:one).update!(today_layout: "compact")
     sign_in_as users(:one)
+    patch today_layout_path, params: { today_layout: "compact" }
 
     get root_path
 
@@ -83,13 +86,13 @@ class TodayControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "compact activity rows show the three most logged activities and the rest under More" do
-    users(:one).update!(today_layout: "compact")
     graph = graphs(:exercise)
     stretching = graph.activities.create!(name: "Stretching", color: "#1a7f37")
     yoga = graph.activities.create!(name: "Yoga", color: "#8250df")
     graph.entries.create!(logged_on: Date.current - 2, activity: yoga)
     graph.entries.create!(logged_on: Date.current - 3, activity: yoga)
     sign_in_as users(:one)
+    patch today_layout_path, params: { today_layout: "compact" }
 
     get root_path
     assert_equal %w[Yoga Lifting Cardio], compact_activity_names(graph)
