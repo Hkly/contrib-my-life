@@ -1,22 +1,25 @@
-<div class="-mx-[3px] -mt-[3px] overflow-x-auto p-[3px] pb-2" data-controller="scroll-to-end">
-  <%= render "graphs/labeled_grid", graph: graph, calendar: calendar, editable: editable, grid_options: { id: calendar_grid_id(graph) } %>
-</div>
-
-<% if graph.mode_count? %>
-  <div class="mt-2 flex items-center justify-end gap-[3px] text-xs text-gray-600 dark:text-gray-400" aria-label="Legend">
-    <span class="mr-1">Less</span>
-    <% (0..ContributionCalendar::LEVELS).each do |level| %>
-      <span class="size-3 rounded-sm outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10" style="background-color: <%= level_color(graph, level) %>"></span>
-    <% end %>
-    <span class="ml-1">More</span>
+<%# locals: (graph:, calendar:, editable: false) %>
+<div class="max-w-full" data-controller="calendar-fit">
+  <div class="-mx-[3px] -mt-[3px] snap-x snap-mandatory overflow-x-auto p-[3px] pb-2" data-calendar-fit-target="scroller">
+    <%= render "graphs/labeled_grid", graph: graph, calendar: calendar, editable: editable, grid_options: { id: calendar_grid_id(graph), class: "*:snap-start", data: { calendar_fit_target: "grid" } } %>
   </div>
-<% elsif graph.activities.any? %>
-  <ul class="mt-2 flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-xs text-gray-600 dark:text-gray-400" aria-label="Legend">
-    <% graph.activities.each do |activity| %>
-      <li class="flex items-center gap-1.5">
-        <span class="size-3 rounded-sm outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10" style="background-color: <%= activity.color %>"></span>
-        <%= activity.name %>
-      </li>
-    <% end %>
-  </ul>
-<% end %>
+
+  <% if graph.mode_count? %>
+    <div class="mt-2 flex items-center justify-end gap-[3px] text-xs text-gray-600 dark:text-gray-400" aria-label="Legend">
+      <span class="mr-1">Less</span>
+      <% (0..ContributionCalendar::LEVELS).each do |level| %>
+        <span class="size-3 rounded-sm outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10" style="background-color: <%= level_color(graph, level) %>"></span>
+      <% end %>
+      <span class="ml-1">More</span>
+    </div>
+  <% elsif graph.activities.any? %>
+    <ul class="mt-2 flex flex-wrap items-center justify-end gap-x-3 gap-y-1 text-xs text-gray-600 dark:text-gray-400" aria-label="Legend">
+      <% graph.activities.each do |activity| %>
+        <li class="flex items-center gap-1.5">
+          <span class="size-3 rounded-sm outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10" style="background-color: <%= activity.color %>"></span>
+          <%= activity.name %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</div>

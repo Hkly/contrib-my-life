@@ -3,10 +3,10 @@
 <% month_labels = Current.user.show_month_labels? %>
 <% label_classes = "text-[10px] leading-3 text-gray-500 dark:text-gray-400" %>
 
-<div class="inline-flex gap-1.5">
+<div class="inline-flex">
   <% if day_labels %>
     <%# Sticky so the day names stay visible while the weeks scroll sideways. %>
-    <div class="sticky -left-[3px] z-10 -ml-[3px] bg-white pl-[3px] dark:bg-gray-900 <%= label_classes %>" aria-hidden="true" data-calendar-day-labels>
+    <div class="sticky -left-[3px] z-10 -ml-[3px] bg-white pr-1.5 pl-[3px] dark:bg-gray-900 <%= label_classes %>" aria-hidden="true" data-calendar-day-labels>
       <% if month_labels %><div class="mb-1 h-3"></div><% end %>
       <div class="grid grid-rows-7 gap-[3px]">
         <% [ nil, "Mon", nil, "Wed", nil, "Fri", nil ].each do |label| %>
@@ -25,7 +25,7 @@
       </div>
     <% end %>
 
-    <%= tag.div class: "inline-grid grid-flow-col grid-rows-7 gap-[3px]", **grid_options do %>
+    <%= tag.div **grid_options, class: class_names("inline-grid grid-flow-col grid-rows-7 gap-[3px]", grid_options[:class]) do %>
       <%= render "graphs/calendar_days", graph: graph, calendar: calendar, editable: editable %>
     <% end %>
   </div>
