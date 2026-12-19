@@ -51,4 +51,59 @@ class TodayControllerTest < ActionDispatch::IntegrationTest
     get root_path
     assert_select "a[href=?]", new_graph_path
   end
+
+  test "switches between the card and compact layouts" do
+    sign_in_as users(:one)
+
+    get root_path
+    assert_select "button[aria-pressed=true][aria-label=Cards]"
+
+    patch today_layout_path, params: { today_layout: "compact" }
+    assert_redirected_to today_path
+    assert users(:one).reload.today_layout_compact?
+
+    patch today_layout_path, params: { today_layout: "bogus" }
+    assert users(:one).reload.today_layout_compact?
+  end
+
+  test "compact layout shows one row per graph with only today's controls" do
+    users(:one).update!(today_layout: "compact")
+    sign_in_as users(:one)
+
+    get root_path
+
+    assert_select "article", count: 0
+    assert_select "[data-calendar-day-labels]", count: 0
+    assert_select "turbo-frame#today_graph_#{graphs(:pushups).id} [role=img] > div[title]", count: TodayHelper::COMPACT_RECENT_DAYS
+    assert_select "turbo-frame#today_graph_#{graphs(:pushups).id} [role=img] > div:last-child[title^=?]", I18n.l(Date.current, format: :long)
+    assert_select "turbo-frame#today_graph_#{graphs(:pushups).id} form[data-count-autosave-clearable-value=true]" do
+      assert_select "input[type=number]:not([required])"
+      assert_select "button[aria-label=Increase]", count: 0
+    end
+  end
+
+  test "compact activity rows show the three most logged activities and the rest under More" do
+    users(:one).update!(today_layout: "compact")
+    graph = graphs(:exercise)
+    stretching = graph.activities.create!(name: "Stretching", color: "#1a7f37")
+    yoga = graph.activities.create!(name: "Yoga", color: "#8250df")
+    graph.entries.create!(logged_on: Date.current - 2, activity: yoga)
+    graph.entries.create!(logged_on: Date.current - 3, activity: yoga)
+    sign_in_as users(:one)
+
+    get root_path
+    assert_equal %w[Yoga Lifting Cardio], compact_activity_names(graph)
+    assert_select "turbo-frame#today_graph_#{graph.id} details button", text: "Stretching"
+
+    graph.entries.create!(logged_on: Date.current, activity: stretching)
+    get root_path
+    assert_equal %w[Yoga Lifting Stretching], compact_activity_names(graph)
+    assert_select "turbo-frame#today_graph_#{graph.id} button[aria-pressed=true][name=_method][value=delete]", text: "Stretching"
+    assert_select "turbo-frame#today_graph_#{graph.id} details button", text: "Cardio"
+  end
+
+  private
+    def compact_activity_names(graph)
+      css_select("turbo-frame#today_graph_#{graph.id} [role=group] > button").map { |button| button.text.strip }
+    end
 end

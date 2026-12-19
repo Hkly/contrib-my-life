@@ -20,6 +20,13 @@ class Graph < ApplicationRecord
     [ emoji, name ].compact.join(" ")
   end
 
+  # Most logged first. Ties keep the usual activity order.
+  # Today doesn't count, so logging today doesn't move the activities around.
+  def activities_by_recent_use(since: Date.current - 30)
+    counts = entries.where(logged_on: since...Date.current).group(:activity_id).count
+    activities.sort_by.with_index { |activity, index| [ -counts.fetch(activity.id, 0), index ] }
+  end
+
   private
     def emoji_is_single_emoji
       return if emoji.nil?

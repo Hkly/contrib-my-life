@@ -41,4 +41,18 @@ class GraphTest < ActiveSupport::TestCase
     graph.emoji = nil
     assert_equal "Exercise", graph.display_name
   end
+
+  test "orders activities by how often they were logged in the last 30 days" do
+    graph = graphs(:exercise)
+    graph.entries.delete_all
+    stretching = graph.activities.create!(name: "Stretching", color: "#1a7f37")
+    graph.entries.create!(logged_on: Date.current - 1, activity: stretching)
+    graph.entries.create!(logged_on: Date.current - 2, activity: stretching)
+    graph.entries.create!(logged_on: Date.current - 3, activity: activities(:lifting))
+    graph.entries.create!(logged_on: Date.current - 40, activity: activities(:cardio))
+    graph.entries.create!(logged_on: Date.current - 41, activity: activities(:cardio))
+    graph.entries.create!(logged_on: Date.current, activity: activities(:cardio))
+
+    assert_equal %w[Stretching Lifting Cardio], graph.activities_by_recent_use.map(&:name)
+  end
 end

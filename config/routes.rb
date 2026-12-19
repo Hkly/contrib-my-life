@@ -3,6 +3,7 @@ Rails.application.routes.draw do
   resource :registration, only: %i[ new create ]
   resource :settings, only: %i[ edit update ]
   resource :today, only: :show, controller: "today"
+  resource :today_layout, only: :update
   resources :passwords, param: :token
 
   resources :graphs do
