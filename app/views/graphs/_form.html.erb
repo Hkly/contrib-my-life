@@ -1,33 +1,9 @@
 <%= form_with model: graph, class: "contents" do |form| %>
   <%= render "shared/errors", record: graph %>
 
-  <%# On devices with a mouse, the hint and quick picks open as a dropdown from the emoji field. Touch screens use the emoji keyboard instead. %>
-  <div class="relative my-5" data-controller="emoji-picker" data-action="click@document->emoji-picker#closeOnOutsideClick keydown.esc->emoji-picker#close">
-    <div class="flex gap-3">
-      <div class="w-20 shrink-0">
-        <%= form.label :emoji %>
-        <%= form.text_field :emoji, placeholder: "🏋️", maxlength: 16, autocomplete: "off",
-              aria: { describedby: "graph_emoji_hint", controls: "graph_emoji_picker" },
-              class: "input mt-2 text-center",
-              data: { emoji_picker_target: "input", action: "input->emoji-picker#sync focus->emoji-picker#open click->emoji-picker#open focusout->emoji-picker#closeOnFocusOut" } %>
-      </div>
-      <div class="min-w-0 flex-1">
-        <%= form.label :name %>
-        <%= form.text_field :name, required: true, autofocus: true, placeholder: "Exercise", class: "input mt-2" %>
-      </div>
-    </div>
-
-    <div id="graph_emoji_picker" class="absolute left-0 z-20 mt-2 hidden w-80 max-w-full rounded-xl border border-gray-200 bg-white p-3 shadow-lg pointer-fine:data-open:block dark:border-gray-700 dark:bg-gray-900" data-emoji-picker-target="panel">
-      <p id="graph_emoji_hint" class="text-sm text-gray-500 dark:text-gray-400">
-        Emoji is optional. It shows before the name.
-        For more, press Control + Command + Space on a Mac, or Windows + period on Windows.
-      </p>
-      <div class="mt-3 flex flex-wrap gap-1" role="group" aria-label="Quick pick emoji">
-        <% GraphsHelper::QUICK_EMOJI.each do |emoji| %>
-          <button type="button" class="flex size-9 items-center justify-center rounded-md text-xl hover:bg-gray-100 aria-pressed:bg-blue-100 aria-pressed:ring-2 aria-pressed:ring-blue-500 dark:hover:bg-gray-800 dark:aria-pressed:bg-blue-950" aria-pressed="false" data-emoji-picker-target="option" data-emoji="<%= emoji %>" data-action="mousedown->emoji-picker#keepFocus emoji-picker#pick"><%= emoji %></button>
-        <% end %>
-      </div>
-    </div>
+  <div class="my-5">
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true, autofocus: true, placeholder: "Exercise", class: "input mt-2" %>
   </div>
 
   <% if graph.new_record? %>
