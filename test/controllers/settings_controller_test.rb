@@ -47,4 +47,14 @@ class SettingsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
     assert_equal "system", users(:one).reload.theme
   end
+
+  test "update turns graph labels off" do
+    sign_in_as users(:one)
+    patch settings_path, params: { user: { show_day_labels: "0", show_month_labels: "0" } }
+    assert_redirected_to edit_settings_path
+
+    user = users(:one).reload
+    assert_not user.show_day_labels?
+    assert_not user.show_month_labels?
+  end
 end

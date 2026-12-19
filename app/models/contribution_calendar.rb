@@ -24,6 +24,18 @@ class ContributionCalendar
     days.each_slice(7).to_a
   end
 
+  # One entry per week column: the month name where a new month starts, otherwise nil.
+  def month_labels
+    week_starts = Array.new(week_count) { |i| start_date + i.weeks }
+    labels = week_starts.each_with_index.map do |date, i|
+      I18n.l(date, format: "%b") if i.zero? || date.month != week_starts[i - 1].month
+    end
+
+    # A month name needs about two columns, so drop the first label if the next one would overlap it.
+    labels[0] = nil if labels.drop(1).take(2).any?
+    labels
+  end
+
   def days
     (start_date..end_date.end_of_week(:sunday)).map do |date|
       entry = entries_by_date[date]

@@ -35,4 +35,18 @@ class ContributionCalendarTest < ActiveSupport::TestCase
   test "can show fewer weeks" do
     assert_equal 8, ContributionCalendar.new(graphs(:pushups), week_count: 8).weeks.size
   end
+
+  test "month labels mark the first week column of each month" do
+    labels = ContributionCalendar.new(graphs(:pushups), end_date: Date.new(2026, 12, 16)).month_labels
+
+    assert_equal ContributionCalendar::WEEKS, labels.size
+    assert_equal [ "Dec", nil, nil, "Jan" ], labels.first(4)
+    assert_equal %w[Dec Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec], labels.compact
+  end
+
+  test "month labels drop the first label when the next one is too close" do
+    labels = ContributionCalendar.new(graphs(:pushups), end_date: Date.new(2026, 12, 16), week_count: 3).month_labels
+
+    assert_equal [ nil, "Dec", nil ], labels
+  end
 end

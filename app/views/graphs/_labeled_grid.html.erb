@@ -1,0 +1,32 @@
+<%# locals: (graph:, calendar:, editable: false, grid_options: {}) %>
+<% day_labels = Current.user.show_day_labels? %>
+<% month_labels = Current.user.show_month_labels? %>
+<% label_classes = "text-[10px] leading-3 text-gray-500 dark:text-gray-400" %>
+
+<div class="inline-flex gap-1.5">
+  <% if day_labels %>
+    <%# Sticky so the day names stay visible while the weeks scroll sideways. %>
+    <div class="sticky -left-[3px] z-10 -ml-[3px] bg-white pl-[3px] dark:bg-gray-900 <%= label_classes %>" aria-hidden="true" data-calendar-day-labels>
+      <% if month_labels %><div class="mb-1 h-3"></div><% end %>
+      <div class="grid grid-rows-7 gap-[3px]">
+        <% [ nil, "Mon", nil, "Wed", nil, "Fri", nil ].each do |label| %>
+          <span class="h-3"><%= label %></span>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+  <div>
+    <% if month_labels %>
+      <div class="mb-1 grid h-3 grid-flow-col auto-cols-[12px] gap-[3px] <%= label_classes %>" aria-hidden="true" data-calendar-month-labels>
+        <% calendar.month_labels.each do |label| %>
+          <span class="whitespace-nowrap"><%= label %></span>
+        <% end %>
+      </div>
+    <% end %>
+
+    <%= tag.div class: "inline-grid grid-flow-col grid-rows-7 gap-[3px]", **grid_options do %>
+      <%= render "graphs/calendar_days", graph: graph, calendar: calendar, editable: editable %>
+    <% end %>
+  </div>
+</div>

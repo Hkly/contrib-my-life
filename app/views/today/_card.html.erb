@@ -10,8 +10,8 @@
         <% end %>
       </div>
 
-      <div class="shrink-0 inline-grid grid-flow-col grid-rows-7 gap-[3px]" aria-label="Last <%= TodayHelper::RECENT_WEEKS %> weeks">
-        <%= render "graphs/calendar_days", graph: graph, calendar: ContributionCalendar.new(graph, week_count: TodayHelper::RECENT_WEEKS), editable: false %>
+      <div class="shrink-0">
+        <%= render "graphs/labeled_grid", graph: graph, calendar: ContributionCalendar.new(graph, week_count: TodayHelper::RECENT_WEEKS), grid_options: { aria: { label: "Last #{TodayHelper::RECENT_WEEKS} weeks" } } %>
       </div>
     </div>
 

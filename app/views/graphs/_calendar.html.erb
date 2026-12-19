@@ -1,7 +1,5 @@
 <div class="-mx-[3px] -mt-[3px] overflow-x-auto p-[3px] pb-2" data-controller="scroll-to-end">
-  <%= tag.div id: calendar_grid_id(graph), class: "inline-grid grid-flow-col grid-rows-7 gap-[3px]" do %>
-    <%= render "graphs/calendar_days", graph: graph, calendar: calendar, editable: editable %>
-  <% end %>
+  <%= render "graphs/labeled_grid", graph: graph, calendar: calendar, editable: editable, grid_options: { id: calendar_grid_id(graph) } %>
 </div>
 
 <% if graph.mode_count? %>

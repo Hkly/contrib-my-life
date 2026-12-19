@@ -27,6 +27,17 @@ class GraphsControllerTest < ActionDispatch::IntegrationTest
     assert_select "##{"graph_#{graphs(:pushups).id}_#{Date.current.iso8601}"}"
   end
 
+  test "show labels the calendar based on the user's settings" do
+    get graph_path(graphs(:pushups))
+    assert_select "[data-calendar-day-labels]", text: /Mon.*Wed.*Fri/m
+    assert_select "[data-calendar-month-labels]"
+
+    graphs(:pushups).user.update!(show_day_labels: false, show_month_labels: false)
+    get graph_path(graphs(:pushups))
+    assert_select "[data-calendar-day-labels]", count: 0
+    assert_select "[data-calendar-month-labels]", count: 0
+  end
+
   test "show opens today's form when today has no entry" do
     get graph_path(graphs(:pushups))
     assert_select "turbo-frame#entry_editor form[action=?]", graph_entry_path(graphs(:pushups), Date.current.iso8601)

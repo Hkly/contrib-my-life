@@ -19,6 +19,19 @@ class TodayControllerTest < ActionDispatch::IntegrationTest
     assert_select "turbo-frame#today_graph_#{graphs(:pushups).id} form[action=?]", graph_entry_path(graphs(:pushups), Date.current.iso8601)
   end
 
+  test "labels the recent weeks based on the user's settings" do
+    sign_in_as users(:one)
+
+    get root_path
+    assert_select "turbo-frame#today_graph_#{graphs(:pushups).id} [data-calendar-day-labels]", text: /Mon.*Wed.*Fri/m
+    assert_select "turbo-frame#today_graph_#{graphs(:pushups).id} [data-calendar-month-labels]"
+
+    users(:one).update!(show_day_labels: false, show_month_labels: false)
+    get root_path
+    assert_select "[data-calendar-day-labels]", count: 0
+    assert_select "[data-calendar-month-labels]", count: 0
+  end
+
   test "count graphs autosave with stepper buttons instead of a Save button" do
     sign_in_as users(:one)
 
