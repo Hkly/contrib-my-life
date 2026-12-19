@@ -69,6 +69,15 @@ class GraphsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
   end
 
+  test "update sets the emoji shown before the name" do
+    patch graph_path(graphs(:pushups)), params: { graph: { emoji: "💪" } }
+    assert_redirected_to graph_path(graphs(:pushups))
+    assert_equal "💪", graphs(:pushups).reload.emoji
+
+    get graphs_path
+    assert_select "a", text: "💪 #{graphs(:pushups).name}"
+  end
+
   test "update ignores mode changes" do
     patch graph_path(graphs(:pushups)), params: { graph: { name: "Pull-ups", mode: "activity" } }
 

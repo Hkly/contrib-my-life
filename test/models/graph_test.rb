@@ -16,4 +16,29 @@ class GraphTest < ActiveSupport::TestCase
   test "mode can't change after creation" do
     assert_raises(ActiveRecord::ReadonlyAttributeError) { graphs(:pushups).update(mode: "activity") }
   end
+
+  test "emoji is optional and must be a single emoji" do
+    graph = graphs(:pushups)
+    graph.emoji = "  "
+    assert graph.valid?
+    assert_nil graph.emoji
+
+    [ "🏋️", "👩‍💻", "🇯🇵" ].each do |emoji|
+      graph.emoji = emoji
+      assert graph.valid?, "#{emoji} should be valid"
+    end
+
+    [ "a", "🏃🏃" ].each do |emoji|
+      graph.emoji = emoji
+      assert_not graph.valid?, "#{emoji} should be invalid"
+      assert_includes graph.errors[:emoji], "must be a single emoji"
+    end
+  end
+
+  test "display name puts the emoji before the name" do
+    graph = Graph.new(name: "Exercise", emoji: "🏋️")
+    assert_equal "🏋️ Exercise", graph.display_name
+    graph.emoji = nil
+    assert_equal "Exercise", graph.display_name
+  end
 end

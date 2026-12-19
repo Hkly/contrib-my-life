@@ -15,7 +15,7 @@ class GraphsController < ApplicationController
   end
 
   def create
-    @graph = Current.user.graphs.new(params.expect(graph: [ :name, :mode, :color ]))
+    @graph = Current.user.graphs.new(params.expect(graph: [ :emoji, :name, :mode, :color ]))
 
     if @graph.save
       redirect_to @graph, notice: "Graph created."
@@ -28,7 +28,7 @@ class GraphsController < ApplicationController
   end
 
   def update
-    if @graph.update(params.expect(graph: [ :name, :color ]))
+    if @graph.update(params.expect(graph: [ :emoji, :name, :color ]))
       redirect_to @graph, notice: "Graph updated."
     else
       render :edit, status: :unprocessable_entity
