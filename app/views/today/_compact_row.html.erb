@@ -21,7 +21,7 @@
         <% if graph.mode_count? %>
           <div class="flex items-center gap-2 xs:justify-end">
             <span class="text-sm text-gray-500 empty:hidden dark:text-gray-400" aria-live="polite" data-count-autosave-target="status"></span>
-            <%= form.number_field :count, min: 0, step: 1, inputmode: "numeric", pattern: "[0-9]*", placeholder: "–",
+            <%= form.number_field :count, min: 0, step: 1, inputmode: "numeric", enterkeyhint: "done", pattern: "[0-9]*", placeholder: "–",
                   aria: { label: "How many? Leave empty to clear." },
                   class: "input input-no-spinner h-8.5 w-20 py-0 text-center", data: { count_autosave_target: "input", action: "input->count-autosave#queue change->count-autosave#save keydown.enter->count-autosave#save:prevent" } %>
           </div>

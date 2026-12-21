@@ -3,7 +3,7 @@
 
   <div class="my-5">
     <%= form.label :name %>
-    <%= form.text_field :name, required: true, autofocus: true, placeholder: "Exercise", class: "input mt-2" %>
+    <%= form.text_field :name, autocomplete: "off", autocapitalize: "sentences", enterkeyhint: "done", required: true, autofocus: true, placeholder: "Exercise", class: "input mt-2" %>
   </div>
 
   <% if graph.new_record? %>

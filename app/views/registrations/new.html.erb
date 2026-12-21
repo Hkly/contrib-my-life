@@ -14,18 +14,18 @@
     <% end %>
 
     <div class="my-5">
-      <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", class: "input mt-2" %>
+      <%= form.email_field :email_address, autocapitalize: "none", autocorrect: "off", spellcheck: false, enterkeyhint: "next", required: true, autofocus: true, autocomplete: "username", placeholder: "Enter your email address", class: "input mt-2" %>
     </div>
 
     <div class="my-5">
-      <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Choose a password (at least 8 characters)", maxlength: 72, class: "input mt-2" %>
+      <%= form.password_field :password, enterkeyhint: "next", required: true, autocomplete: "new-password", placeholder: "Choose a password (at least 8 characters)", maxlength: 72, class: "input mt-2" %>
       <% unless password_resets_enabled? %>
         <%= render "shared/password_reset_unavailable_hint" %>
       <% end %>
     </div>
 
     <div class="my-5">
-      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Repeat your password", maxlength: 72, class: "input mt-2" %>
+      <%= form.password_field :password_confirmation, enterkeyhint: "go", required: true, autocomplete: "new-password", placeholder: "Repeat your password", maxlength: 72, class: "input mt-2" %>
     </div>
 
     <div class="col-span-6 sm:flex sm:items-center sm:gap-4">

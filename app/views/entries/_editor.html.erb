@@ -39,7 +39,7 @@
       <div class="mt-1.5 flex items-center gap-2">
         <% stepper_class = "inline-flex size-11 items-center justify-center rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-xl font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 active:bg-gray-100 dark:active:bg-gray-600 cursor-pointer" %>
         <button type="button" class="<%= stepper_class %>" aria-label="Decrease" data-action="count-autosave#decrement">−</button>
-        <%= form.number_field :count, min: 1, step: 1, required: true, inputmode: "numeric", pattern: "[0-9]*", autofocus: !compact,
+        <%= form.number_field :count, min: 1, step: 1, required: true, inputmode: "numeric", enterkeyhint: "done", pattern: "[0-9]*", autofocus: !compact,
               class: "input input-no-spinner w-20 text-center", data: { count_autosave_target: "input", action: "input->count-autosave#queue change->count-autosave#save keydown.enter->count-autosave#save:prevent" } %>
         <button type="button" class="<%= stepper_class %>" aria-label="Increase" data-action="count-autosave#increment">+</button>
         <span class="text-sm text-gray-500 dark:text-gray-400" aria-live="polite" data-count-autosave-target="status"></span>

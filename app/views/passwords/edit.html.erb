@@ -3,11 +3,11 @@
 
   <%= form_with url: password_path(params[:token]), method: :put, class: "contents" do |form| %>
     <div class="my-5">
-      <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Enter new password", maxlength: 72, class: "input mt-2" %>
+      <%= form.password_field :password, enterkeyhint: "next", required: true, autocomplete: "new-password", placeholder: "Enter new password", maxlength: 72, class: "input mt-2" %>
     </div>
 
     <div class="my-5">
-      <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Repeat new password", maxlength: 72, class: "input mt-2" %>
+      <%= form.password_field :password_confirmation, enterkeyhint: "done", required: true, autocomplete: "new-password", placeholder: "Repeat new password", maxlength: 72, class: "input mt-2" %>
     </div>
 
     <div class="inline">
