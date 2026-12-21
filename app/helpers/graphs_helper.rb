@@ -11,6 +11,17 @@ module GraphsHelper
       "dark:aria-pressed:border-gray-100 dark:aria-pressed:bg-gray-100 dark:aria-pressed:text-gray-900"
   end
 
+  # Tapping the selected activity again clears the day. Its _method comes after the form's hidden one, so it wins.
+  def activity_button_options(graph, entry, activity)
+    if entry.persisted? && entry.activity_id == activity.id
+      { name: "_method", value: "delete", title: "#{activity.name} (click again to clear)", aria: { pressed: true },
+        data: { square_color: level_color(graph, 0), clears_day: true } }
+    else
+      { name: "entry[activity_id]", value: activity.id, title: activity.name, aria: { pressed: false },
+        data: { square_color: activity.color } }
+    end
+  end
+
   def calendar_grid_id(graph)
     "graph_#{graph.id}_calendar"
   end

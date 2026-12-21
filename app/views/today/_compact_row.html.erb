@@ -29,14 +29,9 @@
           <% shown, more = compact_activity_choices(graph, entry) %>
           <% pill_class = "inline-flex max-w-32 shrink-0 items-center gap-1 rounded-full border px-2 py-1.5 text-sm font-medium cursor-pointer" %>
           <% unselected_class = "border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 active:bg-gray-100 dark:active:bg-gray-600" %>
-          <% empty_color = level_color(graph, 0) %>
           <div class="flex flex-wrap items-center gap-1 xs:flex-nowrap xs:justify-end" role="group" aria-label="What did you do?">
             <% shown.each do |activity| %>
-              <% selected = entry.persisted? && entry.activity_id == activity.id %>
-              <%# The selected activity clears the day. Its _method comes after the form's hidden one, so it wins. %>
-              <%= form.button type: "submit", name: selected ? "_method" : "entry[activity_id]", value: selected ? "delete" : activity.id,
-                    aria: { pressed: selected }, title: selected ? "#{activity.name} (click again to clear)" : activity.name,
-                    data: selected ? { square_color: empty_color, clears_day: true } : { square_color: activity.color },
+              <%= form.button type: "submit", **activity_button_options(graph, entry, activity),
                     class: "#{pill_class} #{pill_state_classes}" do %>
                 <span class="size-2.5 shrink-0 rounded-full ring-1 ring-black/10 dark:ring-white/20" style="background-color: <%= activity.color %>"></span>
                 <span class="truncate"><%= activity.name %></span>

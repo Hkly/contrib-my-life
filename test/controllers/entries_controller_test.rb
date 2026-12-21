@@ -25,6 +25,13 @@ class EntriesControllerTest < ActionDispatch::IntegrationTest
     assert_select "#entry_today_label", text: "Today"
   end
 
+  test "edit makes the selected activity clear the day" do
+    entry = entries(:yesterday_lifting)
+    get edit_graph_entry_path(graphs(:exercise), entry.logged_on.iso8601)
+    assert_select "button[aria-pressed=true][name=_method][value=delete]", text: "Lifting"
+    assert_select "button[aria-pressed=false][name='entry[activity_id]'][value=?]", activities(:cardio).id.to_s
+  end
+
   test "update creates an entry for a new day and replaces its square" do
     assert_difference "Entry.count", 1 do
       patch graph_entry_path(graphs(:pushups), Date.current.iso8601), params: { entry: { count: 5 } }, as: :turbo_stream
