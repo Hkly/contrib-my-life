@@ -25,7 +25,7 @@
       </div>
     <% end %>
 
-    <%= tag.div **grid_options, class: class_names("inline-grid grid-flow-col grid-rows-7 gap-[3px]", grid_options[:class]) do %>
+    <%= tag.div **grid_options, class: class_names("inline-grid align-top grid-flow-col grid-rows-7 gap-[3px]", grid_options[:class]) do %>
       <%= render "graphs/calendar_days", graph: graph, calendar: calendar, editable: editable %>
     <% end %>
   </div>

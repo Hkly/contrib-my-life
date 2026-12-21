@@ -10,11 +10,11 @@
     <fieldset class="my-5">
       <legend>How do you want to log each day?</legend>
       <label class="mt-2 flex items-start gap-2">
-        <%= form.radio_button :mode, "count", checked: graph.mode_count? || graph.mode.blank?, data: { graph_form_target: "mode", action: "graph-form#modeChanged" } %>
+        <%= form.radio_button :mode, "count", class: "mt-1 size-4 shrink-0 accent-blue-600", checked: graph.mode_count? || graph.mode.blank?, data: { graph_form_target: "mode", action: "graph-form#modeChanged" } %>
         <span><strong>Count</strong> — enter a number, like GitHub contributions.</span>
       </label>
       <label class="mt-2 flex items-start gap-2">
-        <%= form.radio_button :mode, "activity", data: { graph_form_target: "mode", action: "graph-form#modeChanged" } %>
+        <%= form.radio_button :mode, "activity", class: "mt-1 size-4 shrink-0 accent-blue-600", data: { graph_form_target: "mode", action: "graph-form#modeChanged" } %>
         <span><strong>Activity</strong> — pick one activity per day, each with its own color.</span>
       </label>
     </fieldset>
