@@ -68,7 +68,8 @@
       </nav>
     </header>
 
-    <div id="toasts" class="pointer-events-none fixed inset-x-0 top-[calc(4rem+env(safe-area-inset-top))] z-50 flex flex-col items-center gap-2 px-4">
+    <%# Phones show toasts near the thumb, just above the tab bar; wider screens show them under the header. %>
+    <div id="toasts" class="<%= class_names("[view-transition-name:toasts] pointer-events-none fixed inset-x-0 z-50 flex flex-col items-center gap-2 px-4 sm:top-[calc(4rem+env(safe-area-inset-top))]", app_nav ? "max-sm:bottom-[calc(4.5rem+env(safe-area-inset-bottom))]" : "max-sm:bottom-[calc(1rem+env(safe-area-inset-bottom))]") %>">
       <%= render "shared/toasts" %>
     </div>
 

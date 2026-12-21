@@ -1,7 +1,7 @@
 <%# Notices fade out on their own; alerts stay until dismissed so they aren't missed. %>
 <% alert = type.to_s == "alert" %>
 <%= tag.div role: alert ? "alert" : "status",
-      class: [ "pointer-events-auto flex max-w-full items-center gap-3 rounded-lg py-2 pl-4 pr-2 text-sm font-medium shadow-lg opacity-0 -translate-y-2 transition duration-300 motion-reduce:transition-none",
+      class: [ "pointer-events-auto flex max-w-full items-center gap-3 rounded-lg py-2 pl-4 pr-2 text-sm font-medium shadow-lg opacity-0 -translate-y-2 max-sm:translate-y-2 transition duration-300 motion-reduce:transition-none",
                alert ? "bg-red-600 text-white" : "bg-gray-900 text-white dark:bg-gray-100 dark:text-gray-900" ],
       data: { controller: "toast", toast_type: type, toast_dismiss_after_value: alert ? 0 : 3000, turbo_temporary: true } do %>
   <span><%= message %></span>
