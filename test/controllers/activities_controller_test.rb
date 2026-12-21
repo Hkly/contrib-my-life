@@ -33,6 +33,11 @@ class ActivitiesControllerTest < ActionDispatch::IntegrationTest
     assert_equal "#000000", activities(:lifting).reload.color
   end
 
+  test "edit offers delete" do
+    get edit_graph_activity_path(graphs(:exercise), activities(:lifting))
+    assert_select "form[action='#{graph_activity_path(graphs(:exercise), activities(:lifting))}'] input[name=_method][value=delete]"
+  end
+
   test "destroy also clears the days logged with it" do
     assert_difference [ "Activity.count", "Entry.count" ], -1 do
       delete graph_activity_path(graphs(:exercise), activities(:lifting))

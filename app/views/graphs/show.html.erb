@@ -36,14 +36,21 @@
       <% else %>
         <ul class="mt-3 card py-0 sm:py-0 divide-y divide-gray-200 dark:divide-gray-800">
           <% @graph.activities.each do |activity| %>
-            <li id="<%= dom_id(activity) %>" class="flex items-center justify-between py-1 sm:py-0">
-              <span class="flex items-center gap-2">
+            <li id="<%= dom_id(activity) %>" class="flex items-center justify-between">
+              <%# Phones: the whole row opens the edit screen, where Delete lives. %>
+              <%= link_to edit_graph_activity_path(@graph, activity), class: "-mx-4 flex min-w-0 flex-1 items-center gap-3 px-4 py-3.5 active:bg-gray-100 dark:active:bg-gray-800 sm:hidden" do %>
+                <span class="size-4 shrink-0 rounded-sm" style="background-color: <%= activity.color %>"></span>
+                <span class="min-w-0 flex-1 truncate"><%= activity.name %></span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" class="size-4 shrink-0 text-gray-400 dark:text-gray-500" aria-hidden="true"><path d="M7.5 4l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              <% end %>
+
+              <span class="flex items-center gap-2 max-sm:hidden">
                 <span class="size-4 rounded-sm" style="background-color: <%= activity.color %>"></span>
                 <%= activity.name %>
               </span>
-              <span class="flex items-center gap-4 text-sm">
-                <%= link_to "Edit", edit_graph_activity_path(@graph, activity), class: "link inline-block py-2.5 sm:py-2" %>
-                <%= button_to "Delete", graph_activity_path(@graph, activity), method: :delete, class: "link py-2.5 text-red-600 dark:text-red-400 cursor-pointer sm:py-2", form: { data: { confirm_button: "Delete activity", turbo_confirm: "Delete this activity? Days logged with it will be cleared." } } %>
+              <span class="flex items-center gap-4 text-sm max-sm:hidden">
+                <%= link_to "Edit", edit_graph_activity_path(@graph, activity), class: "link inline-block py-2" %>
+                <%= button_to "Delete", graph_activity_path(@graph, activity), method: :delete, class: "link py-2 text-red-600 dark:text-red-400 cursor-pointer", form: { data: { confirm_button: "Delete activity", turbo_confirm: "Delete this activity? Days logged with it will be cleared." } } %>
               </span>
             </li>
           <% end %>

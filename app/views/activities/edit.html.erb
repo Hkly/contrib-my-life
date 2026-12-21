@@ -5,4 +5,10 @@
   <div class="max-sm:hidden"><%= back_link_to "Back to graph", @graph %></div>
   <h1 class="mt-2 font-bold text-2xl sm:text-3xl max-sm:sr-only">Edit activity</h1>
   <%= render "form", graph: @graph, activity: @activity %>
+
+  <div class="mt-10 border-t border-gray-200 pt-6 dark:border-gray-800">
+    <h2 class="font-semibold">Delete activity</h2>
+    <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Days logged with it will be cleared. You can't undo this.</p>
+    <%= button_to "Delete activity", graph_activity_path(@graph, @activity), method: :delete, class: "mt-3 link text-sm text-red-600 dark:text-red-400 cursor-pointer", form: { data: { confirm_button: "Delete activity", turbo_confirm: "Delete this activity? Days logged with it will be cleared." } } %>
+  </div>
 </div>
