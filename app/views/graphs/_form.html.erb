@@ -49,8 +49,5 @@
     </fieldset>
   <% end %>
 
-  <div class="flex items-center gap-4">
-    <%= form.submit class: "btn-primary" %>
-    <%= link_to "Cancel", graph.persisted? ? graph : graphs_path, class: "link" %>
-  </div>
+  <%= render "shared/form_actions", form:, cancel_path: graph.persisted? ? graph : graphs_path %>
 <% end %>
