@@ -118,6 +118,14 @@ class GraphsControllerTest < ActionDispatch::IntegrationTest
     assert_select "a", text: "💪 #{graphs(:pushups).name}"
   end
 
+  test "only count graphs have a square color" do
+    get edit_graph_path(graphs(:pushups))
+    assert_select "input[name='graph[color]']"
+
+    get edit_graph_path(graphs(:exercise))
+    assert_select "input[name='graph[color]']", count: 0
+  end
+
   test "update ignores mode changes" do
     patch graph_path(graphs(:pushups)), params: { graph: { name: "Pull-ups", mode: "activity" } }
 

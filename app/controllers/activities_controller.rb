@@ -5,7 +5,7 @@ class ActivitiesController < ApplicationController
   before_action :set_activity, only: %i[ edit update destroy ]
 
   def new
-    @activity = @graph.activities.new
+    @activity = @graph.activities.new(color: @graph.next_activity_color)
   end
 
   def create

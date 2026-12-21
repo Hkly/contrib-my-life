@@ -1,22 +1,21 @@
 import { Controller } from "@hotwired/stimulus"
 
-// The new graph form: shows the activity fields only for activity graphs,
-// and adds or removes activity rows.
+// The new graph form: shows the activity fields only for activity graphs and
+// the square color only for count graphs, and adds or removes activity rows.
 export default class extends Controller {
-  static targets = ["mode", "activities", "list", "template"]
+  static targets = ["mode", "activities", "countColor", "list", "template"]
   static values = { colors: Array, placeholders: Array }
 
   connect() {
-    this.toggleActivities()
+    this.modeChanged()
   }
 
-  // Disabled fields aren't submitted, so a count graph never sends activities.
-  toggleActivities() {
+  modeChanged() {
     if (!this.hasActivitiesTarget) return
 
-    const on = this.modeTargets.find((radio) => radio.checked)?.value === "activity"
-    this.activitiesTarget.hidden = !on
-    this.activitiesTarget.disabled = !on
+    const activity = this.modeTargets.find((radio) => radio.checked)?.value === "activity"
+    this.#show(this.activitiesTarget, activity)
+    this.#show(this.countColorTarget, !activity)
   }
 
   add() {
@@ -33,5 +32,11 @@ export default class extends Controller {
 
   remove(event) {
     event.currentTarget.closest("[data-graph-form-row]").remove()
+  }
+
+  // Disabled fields aren't submitted, so a count graph never sends activities.
+  #show(fieldset, on) {
+    fieldset.hidden = !on
+    fieldset.disabled = !on
   }
 }

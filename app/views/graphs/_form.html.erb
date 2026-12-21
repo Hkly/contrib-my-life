@@ -10,11 +10,11 @@
     <fieldset class="my-5">
       <legend>How do you want to log each day?</legend>
       <label class="mt-2 flex items-start gap-2">
-        <%= form.radio_button :mode, "count", checked: graph.mode_count? || graph.mode.blank?, data: { graph_form_target: "mode", action: "graph-form#toggleActivities" } %>
+        <%= form.radio_button :mode, "count", checked: graph.mode_count? || graph.mode.blank?, data: { graph_form_target: "mode", action: "graph-form#modeChanged" } %>
         <span><strong>Count</strong> — enter a number, like GitHub contributions.</span>
       </label>
       <label class="mt-2 flex items-start gap-2">
-        <%= form.radio_button :mode, "activity", data: { graph_form_target: "mode", action: "graph-form#toggleActivities" } %>
+        <%= form.radio_button :mode, "activity", data: { graph_form_target: "mode", action: "graph-form#modeChanged" } %>
         <span><strong>Activity</strong> — pick one activity per day, each with its own color.</span>
       </label>
     </fieldset>
@@ -42,10 +42,12 @@
     <p class="my-5 text-gray-600 dark:text-gray-400">Mode: <%= graph.mode.humanize %> (this can't change after you create the graph)</p>
   <% end %>
 
-  <div class="my-5">
-    <%= form.label :color, graph.mode_activity? ? "Base color" : "Square color" %>
-    <%= form.color_field :color, class: "block mt-2 h-10 w-20 cursor-pointer" %>
-  </div>
+  <% if graph.new_record? || graph.mode_count? %>
+    <fieldset class="my-5" data-graph-form-target="countColor" <%= "hidden disabled" if graph.mode_activity? %>>
+      <%= form.label :color, "Square color" %>
+      <%= form.color_field :color, class: "block mt-2 h-10 w-20 cursor-pointer" %>
+    </fieldset>
+  <% end %>
 
   <div class="flex items-center gap-4">
     <%= form.submit class: "btn-primary" %>

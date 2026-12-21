@@ -3,6 +3,12 @@ require "test_helper"
 class ActivitiesControllerTest < ActionDispatch::IntegrationTest
   setup { sign_in_as users(:one) }
 
+  test "new starts with a default color no activity uses yet" do
+    activities(:cardio).update!(color: "#8250df")
+    get new_graph_activity_path(graphs(:exercise))
+    assert_select "input[type=color][name='activity[color]'][value='#0969da']"
+  end
+
   test "create" do
     assert_difference "graphs(:exercise).activities.count", 1 do
       post graph_activities_path(graphs(:exercise)), params: { activity: { name: "Stretching", color: "#8250df" } }

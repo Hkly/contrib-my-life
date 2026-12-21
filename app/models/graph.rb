@@ -25,6 +25,12 @@ class Graph < ApplicationRecord
     [ emoji, name ].compact.join(" ")
   end
 
+  # The first default color no activity uses yet, so a new activity stands out.
+  def next_activity_color
+    used = activities.map(&:color)
+    Activity::DEFAULT_COLORS.find { |color| used.exclude?(color) } || Activity::DEFAULT_COLORS[used.size % Activity::DEFAULT_COLORS.size]
+  end
+
   # Most logged first. Ties keep the usual activity order.
   # Today doesn't count, so logging today doesn't move the activities around.
   def activities_by_recent_use(since: Date.current - 30)
