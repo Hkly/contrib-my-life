@@ -21,8 +21,8 @@
 
     <%= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
@@ -34,7 +34,10 @@
     <%# Opaque, full width, and stuck to the top so iOS 26+ home screen apps show a solid status bar instead of blurring the header. %>
     <header class="sticky top-0 z-30 bg-white border-b border-gray-200 pt-[env(safe-area-inset-top)] dark:bg-gray-900 dark:border-gray-800">
       <nav class="mx-auto max-w-4xl px-4 h-14 flex items-center justify-between gap-3">
-        <%= link_to "Contrib My Life", root_path, class: "min-w-0 font-bold truncate" %>
+        <%= link_to root_path, class: "flex min-w-0 items-center gap-2 font-bold" do %>
+          <%= render "shared/logo", class: "size-5 shrink-0" %>
+          <span class="truncate">Contrib My Life</span>
+        <% end %>
 
         <div class="flex shrink-0 items-center gap-0.5 sm:gap-1 text-sm font-medium">
           <% if authenticated? %>
