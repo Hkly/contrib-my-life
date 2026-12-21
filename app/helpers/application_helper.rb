@@ -5,6 +5,20 @@ module ApplicationHelper
       aria: { current: ("page" if active) }
   end
 
+  # The phone-only app bar for pages below a tab: back link, title, and an optional action.
+  # `back` and `action` are [label, path] pairs. Wider screens keep the page's own back link and heading.
+  def top_bar(title, back:, action: nil)
+    content_for :top_bar, render("shared/top_bar", title:, back:, action:)
+  end
+
+  def tab_link_to(label, path, active:, &icon)
+    link_to path, aria: { current: ("page" if active) },
+      class: [ "flex flex-1 flex-col items-center gap-0.5 pt-2 pb-1 text-[11px] font-medium select-none [-webkit-touch-callout:none]",
+               active ? "text-gray-900 dark:text-gray-100" : "text-gray-400 active:text-gray-600 dark:text-gray-500 dark:active:text-gray-300" ] do
+      capture(&icon) + tag.span(label)
+    end
+  end
+
   def back_link_to(label, path)
     link_to "← #{label}", path, class: "text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
   end

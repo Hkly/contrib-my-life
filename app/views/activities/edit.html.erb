@@ -1,7 +1,8 @@
 <% content_for :title, "Edit #{@activity.name}" %>
+<% top_bar "Edit activity", back: [ @graph.name, @graph ] %>
 
 <div class="mx-auto max-w-xl">
-  <%= back_link_to "Back to graph", @graph %>
-  <h1 class="mt-2 font-bold text-2xl sm:text-3xl">Edit activity</h1>
+  <div class="max-sm:hidden"><%= back_link_to "Back to graph", @graph %></div>
+  <h1 class="mt-2 font-bold text-2xl sm:text-3xl max-sm:sr-only">Edit activity</h1>
   <%= render "form", graph: @graph, activity: @activity %>
 </div>

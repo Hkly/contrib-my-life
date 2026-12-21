@@ -1,0 +1,14 @@
+<% back_label, back_path = back %>
+<div class="relative flex h-11 items-center justify-between gap-2 px-2">
+  <%= link_to back_path, class: "flex min-w-0 max-w-[30%] items-center rounded-md py-2 pr-2 text-gray-700 active:text-gray-400 dark:text-gray-300 dark:active:text-gray-500" do %>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" class="size-5 shrink-0" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    <span class="truncate"><%= back_label %></span>
+  <% end %>
+
+  <%# Centered on the bar, not between the side links, so it lines up on every page. %>
+  <p class="pointer-events-none absolute inset-x-0 mx-auto w-fit max-w-[40%] truncate text-center font-semibold" aria-hidden="true"><%= title %></p>
+
+  <% if action %>
+    <%= link_to action.first, action.last, class: "rounded-md px-2 py-2 font-medium text-gray-700 active:text-gray-400 dark:text-gray-300 dark:active:text-gray-500" %>
+  <% end %>
+</div>

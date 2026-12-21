@@ -27,6 +27,13 @@ class GraphsControllerTest < ActionDispatch::IntegrationTest
     assert_select "##{"graph_#{graphs(:pushups).id}_#{Date.current.iso8601}"}"
   end
 
+  test "show has the phone top bar and the Graphs tab selected" do
+    get graph_path(graphs(:pushups))
+    assert_select "header a[href=?]", graphs_path, text: "Graphs"
+    assert_select "header a[href=?]", edit_graph_path(graphs(:pushups)), text: "Edit"
+    assert_select "nav[aria-label=Main] a[aria-current=page]", text: "Graphs"
+  end
+
   test "show labels the calendar based on the user's settings" do
     get graph_path(graphs(:pushups))
     assert_select "[data-calendar-day-labels]", text: /Mon.*Wed.*Fri/m

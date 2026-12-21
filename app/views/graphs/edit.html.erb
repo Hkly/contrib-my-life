@@ -1,8 +1,9 @@
 <% content_for :title, "Edit #{@graph.display_name}" %>
+<% top_bar "Edit graph", back: [ @graph.name, @graph ] %>
 
 <div class="mx-auto max-w-xl">
-  <%= back_link_to "Back to graph", @graph %>
-  <h1 class="mt-2 font-bold text-2xl sm:text-3xl">Edit graph</h1>
+  <div class="max-sm:hidden"><%= back_link_to "Back to graph", @graph %></div>
+  <h1 class="mt-2 font-bold text-2xl sm:text-3xl max-sm:sr-only">Edit graph</h1>
   <%= render "form", graph: @graph %>
 
   <div class="mt-10 border-t border-gray-200 pt-6 dark:border-gray-800">

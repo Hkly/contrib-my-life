@@ -13,6 +13,13 @@ class SettingsControllerTest < ActionDispatch::IntegrationTest
     assert_select "select[name='user[time_zone]']"
   end
 
+  test "edit shows the account and a way to sign out" do
+    sign_in_as users(:one)
+    get edit_settings_path
+    assert_select "section", text: /Signed in as #{users(:one).email_address}/
+    assert_select "section form[action=?] button", session_path, text: "Sign out"
+  end
+
   test "update changes the time zone" do
     sign_in_as users(:one)
     patch settings_path, params: { user: { time_zone: "Hawaii" } }
