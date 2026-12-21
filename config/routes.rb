@@ -2,6 +2,7 @@ Rails.application.routes.draw do
   resource :session
   resource :registration, only: %i[ new create ]
   resource :settings, only: %i[ edit update ]
+  resource :install, only: :show
   resource :today, only: :show, controller: "today"
   resource :today_layout, only: :update
   resources :passwords, param: :token

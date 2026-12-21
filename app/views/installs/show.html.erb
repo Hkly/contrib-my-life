@@ -1,0 +1,37 @@
+<% content_for :title, "Install app" %>
+
+<div class="mx-auto max-w-xl">
+  <h1 class="font-bold text-2xl sm:text-3xl">Install app</h1>
+  <p class="mt-2 text-gray-600 dark:text-gray-400">
+    Add Contrib My Life to your home screen and it opens as a full screen app.
+  </p>
+
+  <figure class="mt-6">
+    <div class="mx-auto w-52 overflow-hidden rounded-[2rem] border-4 border-gray-900 shadow-lg dark:border-gray-700">
+      <%= image_tag "install-app-light.jpg", alt: "The installed app's Today page, with Today, Graphs, and Account tabs along the bottom", loading: "lazy", class: "block w-full dark:hidden" %>
+      <%= image_tag "install-app-dark.jpg", alt: "The installed app's Today page, with Today, Graphs, and Account tabs along the bottom", loading: "lazy", class: "hidden w-full dark:block" %>
+    </div>
+    <figcaption class="mt-3 text-center text-sm text-gray-600 dark:text-gray-400">The app version</figcaption>
+  </figure>
+
+  <section class="mt-8">
+    <h2 class="font-semibold text-lg">iPhone (Safari)</h2>
+    <ol class="mt-2 list-decimal space-y-2 pl-5">
+      <li>Tap <span class="font-semibold">•••</span> next to the address bar, then tap <span class="font-semibold">Share</span>.</li>
+      <li>Scroll down and tap <span class="font-semibold">Add to Home Screen</span>.</li>
+      <li>Turn on <span class="font-semibold">Open as Web App</span>, then tap <span class="font-semibold">Add</span>.</li>
+    </ol>
+  </section>
+
+  <section class="mt-8">
+    <h2 class="font-semibold text-lg">Android (Chrome)</h2>
+    <ol class="mt-2 list-decimal space-y-2 pl-5">
+      <li>Tap <span class="font-semibold">⋮</span> next to the address bar.</li>
+      <li>Tap <span class="font-semibold">Add to home screen</span> or <span class="font-semibold">Install app</span>, then tap <span class="font-semibold">Install</span>.</li>
+    </ol>
+  </section>
+
+  <p class="mt-8 text-gray-600 dark:text-gray-400">
+    Then open Contrib My Life from your home screen. You might need to sign in again the first time.
+  </p>
+</div>

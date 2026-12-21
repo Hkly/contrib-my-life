@@ -59,6 +59,8 @@
               <div class="absolute right-0 z-10 mt-2 w-60 rounded-xl border border-gray-200 bg-white p-1.5 shadow-lg dark:border-gray-700 dark:bg-gray-900">
                 <p class="truncate px-3 py-2 text-gray-500 font-normal dark:text-gray-400"><%= Current.user.email_address %></p>
                 <%= link_to "Settings", edit_settings_path, class: "block rounded-md px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800" %>
+                <%# Only phone browsers see this menu at phone width; the installed app swaps it for the tab bar. %>
+                <%= link_to "Install app", install_path, class: "block rounded-md px-3 py-2 hover:bg-gray-100 dark:hover:bg-gray-800 sm:hidden" %>
                 <%= button_to "Sign out", session_path, method: :delete, class: "block w-full rounded-md px-3 py-2 text-left hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" %>
               </div>
             </details>
