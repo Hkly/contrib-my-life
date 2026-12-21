@@ -43,6 +43,12 @@
               class: "input input-no-spinner w-20 text-center", data: { count_autosave_target: "input", action: "input->count-autosave#queue change->count-autosave#save keydown.enter->count-autosave#save:prevent" } %>
         <button type="button" class="<%= stepper_class %>" aria-label="Increase" data-action="count-autosave#increment">+</button>
         <span class="text-sm text-gray-500 dark:text-gray-400" aria-live="polite" data-count-autosave-target="status"></span>
+        <% if entry.persisted? %>
+          <%# Sits in this row so it doesn't push the page down when it appears. Its _method comes after the form's hidden one, so it wins. %>
+          <%= form.button "Clear day", type: "submit", name: "_method", value: "delete", formnovalidate: true,
+                data: { square_color: empty_color, clears_day: true },
+                class: "ml-auto whitespace-nowrap text-sm text-gray-500 dark:text-gray-400 underline underline-offset-2 hover:text-red-600 dark:hover:text-red-400 cursor-pointer" %>
+        <% end %>
       </div>
     <% else %>
       <fieldset>
@@ -61,7 +67,8 @@
   <% end %>
 <% end %>
 
-<% if entry.persisted? %>
+<%# Activity graphs clear by tapping the selected activity again, so Today leaves this out. %>
+<% if entry.persisted? && graph.mode_activity? && !compact %>
   <%= button_to "Clear day", graph_entry_path(graph, entry.logged_on.iso8601), method: :delete, data: { square_color: empty_color, clears_day: true }, class: "mt-3 text-sm text-gray-500 dark:text-gray-400 underline underline-offset-2 hover:text-red-600 dark:hover:text-red-400 cursor-pointer" %>
 <% end %>
 </div>

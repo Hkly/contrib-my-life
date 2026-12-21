@@ -44,6 +44,17 @@ class TodayControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "clear day sits in the count row and is left out of activity cards" do
+    sign_in_as users(:one)
+    graphs(:pushups).entries.create!(logged_on: Date.current, count: 12)
+    graphs(:exercise).entries.create!(logged_on: Date.current, activity: activities(:lifting))
+
+    get root_path
+
+    assert_select "turbo-frame#today_graph_#{graphs(:pushups).id} form[data-controller=count-autosave] button[name=_method][value=delete]", text: "Clear day"
+    assert_select "turbo-frame#today_graph_#{graphs(:exercise).id} button", text: "Clear day", count: 0
+  end
+
   test "prompts to create a graph when there are none" do
     sign_in_as users(:two)
     users(:two).graphs.destroy_all
