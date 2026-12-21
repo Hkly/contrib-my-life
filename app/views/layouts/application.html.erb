@@ -2,7 +2,7 @@
 <html data-theme="<%= current_theme %>">
   <head>
     <title><%= content_for(:title) || "Contrib My Life" %></title>
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-title" content="Contrib My Life">
     <meta name="application-name" content="Contrib My Life">
@@ -31,7 +31,8 @@
   </head>
 
   <body class="min-h-screen bg-gray-50 text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100">
-    <header class="bg-white border-b border-gray-200 dark:bg-gray-900 dark:border-gray-800">
+    <%# Opaque, full width, and stuck to the top so iOS 26+ home screen apps show a solid status bar instead of blurring the header. %>
+    <header class="sticky top-0 z-30 bg-white border-b border-gray-200 pt-[env(safe-area-inset-top)] dark:bg-gray-900 dark:border-gray-800">
       <nav class="mx-auto max-w-4xl px-4 h-14 flex items-center justify-between gap-3">
         <%= link_to "Contrib My Life", root_path, class: "min-w-0 font-bold truncate" %>
 
@@ -58,7 +59,7 @@
       </nav>
     </header>
 
-    <div id="toasts" class="pointer-events-none fixed inset-x-0 top-16 z-50 flex flex-col items-center gap-2 px-4">
+    <div id="toasts" class="pointer-events-none fixed inset-x-0 top-[calc(4rem+env(safe-area-inset-top))] z-50 flex flex-col items-center gap-2 px-4">
       <%= render "shared/toasts" %>
     </div>
 
