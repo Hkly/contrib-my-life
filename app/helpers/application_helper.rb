@@ -13,7 +13,7 @@ module ApplicationHelper
 
   def tab_link_to(label, path, active:, &icon)
     link_to path, aria: { current: ("page" if active) },
-      class: [ "flex flex-1 flex-col items-center gap-0.5 pt-2 pb-1 text-[11px] font-medium select-none [-webkit-touch-callout:none]",
+      class: [ "flex flex-1 flex-col items-center gap-0.5 pt-2 pb-1 text-[11px] font-medium",
                active ? "text-gray-900 dark:text-gray-100" : "text-gray-400 active:text-gray-600 dark:text-gray-500 dark:active:text-gray-300" ] do
       capture(&icon) + tag.span(label)
     end

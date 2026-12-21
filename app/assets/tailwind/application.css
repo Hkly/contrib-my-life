@@ -22,6 +22,31 @@
   [data-theme=light] { color-scheme: light; }
   [data-theme=dark] { color-scheme: dark; }
   [data-theme=system] { color-scheme: light dark; }
+
+  /* Let pages feel like an app on touch screens. */
+  html {
+    -webkit-tap-highlight-color: transparent; /* our own pressed styles replace the gray iOS flash */
+    touch-action: manipulation; /* no double-tap zoom, so quick repeated taps (like the steppers) aren't swallowed */
+  }
+
+  /* On phones, over-scrolling past the top or bottom shows the header and tab bar color, not a gray band. */
+  html {
+    @apply max-sm:bg-white max-sm:dark:bg-gray-900;
+  }
+
+  /* Long-pressing a control shouldn't select its text or open the link preview menu. Normal text stays selectable. */
+  :where(a, button, summary, label) {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* A quiet pressed state for anything without its own; hover styles never show on touch screens. */
+  @media (hover: none) {
+    :where(a, button, summary):active {
+      opacity: 0.6;
+    }
+  }
 }
 
 @layer components {

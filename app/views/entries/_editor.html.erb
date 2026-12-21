@@ -2,7 +2,7 @@
 <% empty_color = level_color(graph, 0) %>
 <div data-controller="entry-feedback" data-entry-feedback-square-id-value="<%= square_id(graph, entry.logged_on) %>" data-action="turbo:submit-start->entry-feedback#start turbo:submit-end->entry-feedback#end">
 <% unless compact %>
-  <% day_nav_class = "inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-gray-300 dark:border-gray-700 text-lg touch-manipulation" %>
+  <% day_nav_class = "inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-gray-300 dark:border-gray-700 text-lg" %>
   <div class="mb-3 flex items-center justify-between gap-2" data-controller="selected-square" data-selected-square-square-id-value="<%= square_id(graph, entry.logged_on) %>">
     <%= link_to "←", edit_graph_entry_path(graph, entry.logged_on.prev_day.iso8601), id: "previous_day", title: "Previous day", aria: { label: "Previous day" },
           data: { picks_square: square_id(graph, entry.logged_on.prev_day) },
@@ -37,7 +37,7 @@
     <% if graph.mode_count? %>
       <%= form.label :count, "How many?", class: "block text-sm text-gray-600 dark:text-gray-400" %>
       <div class="mt-1.5 flex items-center gap-2">
-        <% stepper_class = "inline-flex size-11 items-center justify-center rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-xl font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 active:bg-gray-100 dark:active:bg-gray-600 cursor-pointer select-none touch-manipulation" %>
+        <% stepper_class = "inline-flex size-11 items-center justify-center rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-xl font-medium text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700 active:bg-gray-100 dark:active:bg-gray-600 cursor-pointer" %>
         <button type="button" class="<%= stepper_class %>" aria-label="Decrease" data-action="count-autosave#decrement">−</button>
         <%= form.number_field :count, min: 1, step: 1, required: true, inputmode: "numeric", pattern: "[0-9]*", autofocus: !compact,
               class: "input input-no-spinner w-20 text-center", data: { count_autosave_target: "input", action: "input->count-autosave#queue change->count-autosave#save keydown.enter->count-autosave#save:prevent" } %>
