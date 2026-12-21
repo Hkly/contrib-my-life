@@ -1,5 +1,6 @@
 module GraphsHelper
   EMPTY_SQUARE_COLORS = { light: "#ebedf0", dark: "#2d333b" }.freeze
+  ACTIVITY_PLACEHOLDERS = %w[ Lifting Cardio Stretching ].freeze
   # Share of the graph color mixed into the empty color for count levels 1 through 4.
   LEVEL_WEIGHTS = [ 0, 0.4, 0.6, 0.8, 1.0 ].freeze
 

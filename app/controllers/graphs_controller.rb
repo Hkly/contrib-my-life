@@ -15,7 +15,7 @@ class GraphsController < ApplicationController
   end
 
   def create
-    @graph = Current.user.graphs.new(params.expect(graph: [ :emoji, :name, :mode, :color ]))
+    @graph = Current.user.graphs.new(params.expect(graph: [ :emoji, :name, :mode, :color, activities_attributes: [ [ :name, :color ] ] ]))
 
     if @graph.save
       redirect_to @graph, notice: "Graph created."

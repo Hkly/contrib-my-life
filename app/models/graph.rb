@@ -9,10 +9,14 @@ class Graph < ApplicationRecord
 
   attr_readonly :mode
 
+  accepts_nested_attributes_for :activities, reject_if: ->(attributes) { attributes["name"].blank? }
+
   EMOJI = /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/
 
   validates :name, presence: true
   validate :emoji_is_single_emoji
+  validate :activities_only_in_activity_mode
+  validate :new_activity_names_are_unique
 
   normalizes :name, with: ->(name) { name.strip }
   normalizes :emoji, with: ->(emoji) { emoji.strip.presence }
@@ -33,5 +37,16 @@ class Graph < ApplicationRecord
       return if emoji.nil?
 
       errors.add(:emoji, "must be a single emoji") unless emoji.grapheme_clusters.one? && emoji.match?(EMOJI)
+    end
+
+    def activities_only_in_activity_mode
+      errors.add(:activities, "are only for activity graphs") if !mode_activity? && activities.any?(&:new_record?)
+    end
+
+    # Activity's uniqueness check only looks at saved rows, so catch duplicates
+    # among activities added in the same form.
+    def new_activity_names_are_unique
+      names = activities.select(&:new_record?).map { |activity| activity.name.to_s.downcase }
+      errors.add(:activities, "must have different names") if names.uniq.size < names.size
     end
 end

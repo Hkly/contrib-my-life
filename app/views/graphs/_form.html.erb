@@ -1,4 +1,4 @@
-<%= form_with model: graph, class: "contents" do |form| %>
+<%= form_with model: graph, class: "contents", data: { controller: "graph-form", graph_form_colors_value: Activity::DEFAULT_COLORS.to_json, graph_form_placeholders_value: GraphsHelper::ACTIVITY_PLACEHOLDERS.to_json } do |form| %>
   <%= render "shared/errors", record: graph %>
 
   <div class="my-5">
@@ -10,13 +10,33 @@
     <fieldset class="my-5">
       <legend>How do you want to log each day?</legend>
       <label class="mt-2 flex items-start gap-2">
-        <%= form.radio_button :mode, "count", checked: graph.mode_count? || graph.mode.blank? %>
+        <%= form.radio_button :mode, "count", checked: graph.mode_count? || graph.mode.blank?, data: { graph_form_target: "mode", action: "graph-form#toggleActivities" } %>
         <span><strong>Count</strong> — enter a number, like GitHub contributions.</span>
       </label>
       <label class="mt-2 flex items-start gap-2">
-        <%= form.radio_button :mode, "activity" %>
+        <%= form.radio_button :mode, "activity", data: { graph_form_target: "mode", action: "graph-form#toggleActivities" } %>
         <span><strong>Activity</strong> — pick one activity per day, each with its own color.</span>
       </label>
+    </fieldset>
+
+    <fieldset class="my-5" data-graph-form-target="activities" <%= "hidden disabled" unless graph.mode_activity? %>>
+      <legend>Activities</legend>
+      <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Optional. You can add or change these later.</p>
+
+      <div class="mt-2 space-y-2" data-graph-form-target="list">
+        <% activities = graph.activities.to_a.presence || [ Activity.new ] %>
+        <%= form.fields_for :activities, activities do |activity_form| %>
+          <%= render "graphs/activity_fields", form: activity_form, index: activity_form.index %>
+        <% end %>
+      </div>
+
+      <template data-graph-form-target="template">
+        <%= form.fields_for :activities, Activity.new, child_index: "NEW_RECORD" do |activity_form| %>
+          <%= render "graphs/activity_fields", form: activity_form, index: 0 %>
+        <% end %>
+      </template>
+
+      <button type="button" class="link mt-3 py-1 cursor-pointer" data-action="graph-form#add">+ Add activity</button>
     </fieldset>
   <% else %>
     <p class="my-5 text-gray-600 dark:text-gray-400">Mode: <%= graph.mode.humanize %> (this can't change after you create the graph)</p>

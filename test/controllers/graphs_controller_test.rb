@@ -69,6 +69,46 @@ class GraphsControllerTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
   end
 
+  test "create an activity graph with its activities, skipping blank rows" do
+    assert_difference "Activity.count", 2 do
+      post graphs_path, params: { graph: { name: "Exercise", mode: "activity", color: "#216e39", activities_attributes: {
+        "0" => { name: "Lifting", color: "#cf222e" },
+        "1" => { name: " ", color: "#0969da" },
+        "2" => { name: "Cardio", color: "#8250df" }
+      } } }
+    end
+
+    graph = Graph.last
+    assert_redirected_to graph_path(graph)
+    assert_equal [ [ "Cardio", "#8250df" ], [ "Lifting", "#cf222e" ] ], graph.activities.pluck(:name, :color)
+  end
+
+  test "create an activity graph with no activities" do
+    assert_difference "Graph.count", 1 do
+      post graphs_path, params: { graph: { name: "Exercise", mode: "activity", color: "#216e39" } }
+    end
+    assert_empty Graph.last.activities
+  end
+
+  test "create rejects activities on a count graph" do
+    assert_no_difference "Graph.count" do
+      post graphs_path, params: { graph: { name: "Water", mode: "count", color: "#0969da", activities_attributes: { "0" => { name: "Glass", color: "#0969da" } } } }
+    end
+    assert_response :unprocessable_entity
+  end
+
+  test "create rejects activities with the same name, ignoring case" do
+    assert_no_difference [ "Graph.count", "Activity.count" ] do
+      post graphs_path, params: { graph: { name: "Exercise", mode: "activity", color: "#216e39", activities_attributes: {
+        "0" => { name: "Lifting", color: "#cf222e" },
+        "1" => { name: "lifting ", color: "#0969da" }
+      } } }
+    end
+    assert_response :unprocessable_entity
+    assert_select "li", text: "Activities must have different names"
+    assert_select "input[name='graph[activities_attributes][1][name]'][value='lifting ']"
+  end
+
   test "update sets the emoji shown before the name" do
     patch graph_path(graphs(:pushups)), params: { graph: { emoji: "💪" } }
     assert_redirected_to graph_path(graphs(:pushups))
