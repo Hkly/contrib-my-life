@@ -2,7 +2,7 @@
 <% top_bar "New graph", back: [ "Graphs", graphs_path ] %>
 
 <div class="mx-auto max-w-xl">
-  <div class="max-sm:hidden"><%= back_link_to "All graphs", graphs_path %></div>
-  <h1 class="mt-2 font-bold text-2xl sm:text-3xl max-sm:sr-only">New graph</h1>
+  <div class="app:hidden"><%= back_link_to "All graphs", graphs_path %></div>
+  <h1 class="mt-2 font-bold text-2xl sm:text-3xl app:sr-only">New graph</h1>
   <%= render "form", graph: @graph %>
 </div>

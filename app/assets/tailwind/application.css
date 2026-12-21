@@ -24,6 +24,10 @@
   }
 }
 
+/* The installed home screen app on a phone. It gets native navigation (tab bar, top bar, pinned headings,
+   sliding pages). Phone browsers already have their own toolbars, so they keep the regular site header. */
+@custom-variant app (@media (display-mode: standalone) and (width < 40rem));
+
 /* color-scheme styles native controls and drives light-dark() in graph squares. */
 @layer base {
   [data-theme=light] { color-scheme: light; }
@@ -36,9 +40,9 @@
     touch-action: manipulation; /* no double-tap zoom, so quick repeated taps (like the steppers) aren't swallowed */
   }
 
-  /* On phones, over-scrolling past the top or bottom shows the header and tab bar color, not a gray band. */
+  /* In the app, over-scrolling past the top or bottom shows the header and tab bar color, not a gray band. */
   html {
-    @apply max-sm:bg-white max-sm:dark:bg-gray-900;
+    @apply app:bg-white app:dark:bg-gray-900;
   }
 
   /* Long-pressing a control shouldn't select its text or open the link preview menu. Normal text stays selectable. */
@@ -87,6 +91,12 @@
     @apply max-sm:fixed max-sm:inset-0 max-sm:z-40 max-sm:animate-fade-in max-sm:cursor-default max-sm:bg-black/40 max-sm:content-[''];
   }
 
+  /* The title row of a tab page. The app pins it under the status bar so its controls stay in reach on long pages.
+     The negative margins keep its resting spot and let its background cover the full width; pb-3 is part of the gap below it. */
+  .page-header {
+    @apply app:sticky app:top-[env(safe-area-inset-top)] app:z-20 app:-mx-4 app:-mt-6 app:bg-gray-50 app:px-4 app:pt-6 app:pb-3 app:dark:bg-gray-950;
+  }
+
   .card {
     @apply rounded-xl border border-gray-200 bg-white p-4 sm:p-5 dark:border-gray-800 dark:bg-gray-900;
   }
@@ -99,7 +109,8 @@
   animation-duration: 150ms;
 }
 
-@media (width < 40rem) {
+/* The app slides pages like iOS. Phone browsers skip this, since Safari's own swipe-back animation would play twice. */
+@media (display-mode: standalone) and (width < 40rem) {
   /* Push: the new page slides in from the right over the old one, like tapping into a page in an iOS app. */
   html:not([data-turbo-visit-direction=back]):not([data-nav-transition=back], [data-nav-transition=tab], [data-nav-transition=fade]) {
     &::view-transition-old(root) { animation: 320ms var(--ease-ios) both page-slide-out-left; }

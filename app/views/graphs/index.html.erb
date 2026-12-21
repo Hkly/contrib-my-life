@@ -1,15 +1,15 @@
 <% content_for :title, "Graphs" %>
 
 <div class="w-full">
-  <div class="flex items-center justify-between gap-4">
+  <div class="page-header flex items-center justify-between gap-4">
     <h1 class="font-bold text-2xl sm:text-3xl">Graphs</h1>
     <%= add_link_to "New graph", new_graph_path %>
   </div>
 
   <% if @graphs.empty? %>
-    <p class="mt-6 text-gray-600 dark:text-gray-400">You don't have any graphs yet. <%= link_to "Create one", new_graph_path, class: "link" %> to start tracking a habit.</p>
+    <p class="mt-6 app:mt-3 text-gray-600 dark:text-gray-400">You don't have any graphs yet. <%= link_to "Create one", new_graph_path, class: "link" %> to start tracking a habit.</p>
   <% else %>
-    <ul class="mt-6 space-y-4">
+    <ul class="mt-6 app:mt-3 space-y-4">
       <% @graphs.each do |graph| %>
         <li id="<%= dom_id(graph) %>" class="card">
           <%= link_to graph.display_name, graph, class: "text-lg font-semibold hover:underline" %>

@@ -1,12 +1,12 @@
 <% content_for :title, "Settings" %>
 
 <div class="mx-auto max-w-xl">
-  <h1 class="font-bold text-2xl sm:text-3xl">Settings</h1>
+  <h1 class="page-header font-bold text-2xl sm:text-3xl">Settings</h1>
 
   <%= form_with model: @user, url: settings_path, method: :patch, class: "contents" do |form| %>
     <%= render "shared/errors", record: @user %>
 
-    <div class="my-5">
+    <div class="my-5 app:mt-2">
       <%= form.label :time_zone %>
       <%= form.time_zone_select :time_zone, ActiveSupport::TimeZone.us_zones, {}, class: "input mt-2" %>
       <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Your graphs use this to decide what day "today" is.</p>

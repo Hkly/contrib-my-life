@@ -5,8 +5,8 @@ module ApplicationHelper
       aria: { current: ("page" if active) }
   end
 
-  # The phone-only app bar for pages below a tab: back link, title, and an optional action.
-  # `back` and `action` are [label, path] pairs. Wider screens keep the page's own back link and heading.
+  # The installed phone app's top bar for pages below a tab: back link, title, and an optional action.
+  # `back` and `action` are [label, path] pairs. Browsers keep the page's own back link and heading.
   def top_bar(title, back:, action: nil)
     content_for :top_bar, render("shared/top_bar", title:, back:, action:)
   end

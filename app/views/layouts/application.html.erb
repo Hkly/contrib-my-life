@@ -33,14 +33,15 @@
   </head>
 
   <body class="min-h-screen bg-gray-50 text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100">
-    <%# Phones get app-style navigation when signed in: a top bar on nested pages and a bottom tab bar. %>
+    <%# The installed phone app gets native navigation when signed in: a top bar on nested pages and a bottom tab bar.
+        Phone browsers keep the regular header, since their own toolbar already sits at the bottom. %>
     <% app_nav = authenticated? %>
     <%# Opaque, full width, and stuck to the top so iOS 26+ home screen apps show a solid status bar instead of blurring the header. %>
-    <header class="<%= class_names("[view-transition-name:app-header] sticky top-0 z-30 bg-white border-b border-gray-200 pt-[env(safe-area-inset-top)] dark:bg-gray-900 dark:border-gray-800", "max-sm:border-b-0": app_nav && !content_for?(:top_bar)) %>">
+    <header class="<%= class_names("[view-transition-name:app-header] sticky top-0 z-30 bg-white border-b border-gray-200 pt-[env(safe-area-inset-top)] dark:bg-gray-900 dark:border-gray-800", "app:border-b-0": app_nav && !content_for?(:top_bar)) %>">
       <% if app_nav && content_for?(:top_bar) %>
-        <div class="sm:hidden"><%= yield :top_bar %></div>
+        <div class="hidden app:block"><%= yield :top_bar %></div>
       <% end %>
-      <nav class="<%= class_names("mx-auto max-w-4xl px-4 h-14 items-center justify-between gap-3", app_nav ? "hidden sm:flex" : "flex") %>">
+      <nav class="<%= class_names("mx-auto max-w-4xl px-4 h-14 items-center justify-between gap-3", "flex", "app:hidden": app_nav) %>">
         <%= link_to root_path, class: "flex min-w-0 items-center gap-2 font-bold" do %>
           <%= render "shared/logo", class: "size-5 shrink-0" %>
           <span class="truncate">Contrib My Life</span>
@@ -69,12 +70,12 @@
       </nav>
     </header>
 
-    <%# Phones show toasts near the thumb, just above the tab bar; wider screens show them under the header. %>
-    <div id="toasts" class="<%= class_names("[view-transition-name:toasts] pointer-events-none fixed inset-x-0 z-50 flex flex-col items-center gap-2 px-4 sm:top-[calc(4rem+env(safe-area-inset-top))]", app_nav ? "max-sm:bottom-[calc(4.5rem+env(safe-area-inset-bottom))]" : "max-sm:bottom-[calc(1rem+env(safe-area-inset-bottom))]") %>">
+    <%# Phones show toasts near the thumb (in the app, just above the tab bar); wider screens show them under the header. %>
+    <div id="toasts" class="<%= class_names("[view-transition-name:toasts] pointer-events-none fixed inset-x-0 z-50 flex flex-col items-center gap-2 px-4 sm:top-[calc(4rem+env(safe-area-inset-top))]", "max-sm:bottom-[calc(1rem+env(safe-area-inset-bottom))]", "app:bottom-[calc(4.5rem+env(safe-area-inset-bottom))]": app_nav) %>">
       <%= render "shared/toasts" %>
     </div>
 
-    <main class="<%= class_names("mx-auto max-w-4xl px-4 py-6 sm:py-10", "max-sm:pb-[calc(6rem+env(safe-area-inset-bottom))]": app_nav) %>">
+    <main class="<%= class_names("mx-auto max-w-4xl px-4 py-6 sm:py-10", "app:pb-[calc(6rem+env(safe-area-inset-bottom))]": app_nav) %>">
       <%= yield %>
     </main>
     <%= render "shared/tab_bar" if app_nav %>

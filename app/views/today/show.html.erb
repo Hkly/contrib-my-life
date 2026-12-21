@@ -1,7 +1,7 @@
 <% content_for :title, "Today" %>
 
 <div class="mx-auto max-w-2xl">
-  <div class="flex items-start justify-between gap-4">
+  <div class="page-header flex items-start justify-between gap-4">
     <div>
       <h1 class="font-bold text-2xl sm:text-3xl">Today</h1>
       <p class="mt-1 text-gray-600 dark:text-gray-400"><%= l(Date.current, format: "%A, %B %-d") %></p>
@@ -26,13 +26,13 @@
   </div>
 
   <% if @graphs.empty? %>
-    <p class="mt-6 text-gray-600 dark:text-gray-400">
+    <p class="mt-6 app:mt-3 text-gray-600 dark:text-gray-400">
       You don't have any graphs yet.
       <%= link_to "Create a graph", new_graph_path, class: "link" %>
       to start tracking a habit.
     </p>
   <% else %>
-    <div class="<%= today_layout_compact? ? "card mt-6 py-1 sm:py-1 [&>:first-child>div]:border-t-0" : "mt-8 space-y-6" %>">
+    <div class="<%= today_layout_compact? ? "card mt-6 app:mt-3 py-1 sm:py-1 [&>:first-child>div]:border-t-0" : "mt-8 app:mt-5 space-y-6" %>">
       <% @graphs.each do |graph| %>
         <%= render "today/card", graph: graph, entry: @entries_by_graph_id[graph.id] || graph.entries.new(logged_on: Date.current) %>
       <% end %>
