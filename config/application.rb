@@ -26,5 +26,8 @@ module ContribMyLife
 
     # Off until an email provider is configured, so "Forgot password?" doesn't promise an email that never arrives.
     config.x.password_resets_enabled = false
+
+    # Heroku's router doesn't compress responses, so gzip pages and static files here.
+    config.middleware.insert_before ActionDispatch::Static, Rack::Deflater
   end
 end
