@@ -64,4 +64,10 @@ class SettingsControllerTest < ActionDispatch::IntegrationTest
     assert_not user.show_day_labels?
     assert_not user.show_month_labels?
   end
+
+  test "update turns month start dots on" do
+    sign_in_as users(:one)
+    patch settings_path, params: { user: { show_month_start_dots: "1" } }
+    assert users(:one).reload.show_month_start_dots?
+  end
 end

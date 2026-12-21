@@ -15,6 +15,6 @@ class SettingsController < ApplicationController
 
   private
     def settings_params
-      params.expect(user: [ :time_zone, :theme, :show_day_labels, :show_month_labels ])
+      params.expect(user: [ :time_zone, :theme, :show_day_labels, :show_month_labels, :show_month_start_dots ])
     end
 end

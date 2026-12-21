@@ -36,6 +36,10 @@
           <%= form.checkbox :show_day_labels, class: "size-4 accent-blue-600" %>
           Show days of the week
         <% end %>
+        <%= form.label :show_month_start_dots, class: "flex cursor-pointer items-center gap-2" do %>
+          <%= form.checkbox :show_month_start_dots, class: "size-4 accent-blue-600" %>
+          Mark the first of each month with a dot
+        <% end %>
       </div>
     </fieldset>
 

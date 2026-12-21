@@ -1,4 +1,6 @@
-<% square_classes = "block size-3 rounded-sm outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10" %>
+<% month_start_dot = day.date.day == 1 && Current.user&.show_month_start_dots? %>
+<% square_classes = class_names("block size-3 rounded-sm outline-1 -outline-offset-1 outline-black/5 dark:outline-white/10",
+     "relative after:absolute after:inset-0 after:m-auto after:size-1 after:rounded-full after:bg-black/35 dark:after:bg-white/55" => month_start_dot) %>
 <% if day.future? %>
   <div class="size-3"></div>
 <% elsif editable %>

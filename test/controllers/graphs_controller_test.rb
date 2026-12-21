@@ -45,6 +45,18 @@ class GraphsControllerTest < ActionDispatch::IntegrationTest
     assert_select "[data-calendar-month-labels]", count: 0
   end
 
+  test "show dots the first of each month only when the user turns it on" do
+    dotted = "[class*='after:size-1']"
+    get graph_path(graphs(:pushups))
+    assert_select dotted, count: 0
+
+    graphs(:pushups).user.update!(show_month_start_dots: true)
+    get graph_path(graphs(:pushups))
+    assert_select dotted, minimum: 1 do |squares|
+      assert squares.all? { |square| square["id"].end_with?("-01") }
+    end
+  end
+
   test "show opens today's form when today has no entry" do
     get graph_path(graphs(:pushups))
     assert_select "turbo-frame#entry_editor form[action=?]", graph_entry_path(graphs(:pushups), Date.current.iso8601)

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_19_011202) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_212457) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -235,6 +235,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_19_011202) do
     t.string "theme", default: "system", null: false
     t.boolean "show_day_labels", default: true, null: false
     t.boolean "show_month_labels", default: true, null: false
+    t.boolean "show_month_start_dots", default: false, null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
