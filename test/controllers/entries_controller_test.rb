@@ -42,6 +42,21 @@ class EntriesControllerTest < ActionDispatch::IntegrationTest
       patch graph_entry_path(graphs(:exercise), entry.logged_on.iso8601), params: { entry: { activity_id: activities(:cardio).id } }, as: :turbo_stream
     end
     assert_equal activities(:cardio), entry.reload.activity
+    square_id = "graph_#{graphs(:exercise).id}_#{entry.logged_on.iso8601}"
+    assert_turbo_stream action: :replace, target: square_id do
+      assert_select "a##{square_id}[style*=?]", activities(:cardio).color
+    end
+    assert_select "turbo-stream[target=?]", "graph_#{graphs(:exercise).id}_calendar", count: 0
+  end
+
+  test "destroy on an activity graph replaces only the cleared square" do
+    entry = entries(:yesterday_lifting)
+
+    delete graph_entry_path(graphs(:exercise), entry.logged_on.iso8601), as: :turbo_stream
+
+    assert_turbo_stream action: :replace, target: "graph_#{graphs(:exercise).id}_#{entry.logged_on.iso8601}" do
+      assert_select "a[title$=?]", "No entry"
+    end
   end
 
   test "update with an invalid count" do

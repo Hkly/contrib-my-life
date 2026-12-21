@@ -37,10 +37,11 @@ class ContributionCalendar
   end
 
   def days
-    (start_date..end_date.end_of_week(:sunday)).map do |date|
-      entry = entries_by_date[date]
-      Day.new(date, entry, level_for(entry))
-    end
+    (start_date..end_date.end_of_week(:sunday)).map { |date| day(date, entries_by_date[date]) }
+  end
+
+  def day(date, entry)
+    Day.new(date, entry, level_for(entry))
   end
 
   # Like GitHub, count graphs shade each day relative to the busiest day shown.

@@ -1,3 +1,9 @@
-<%= turbo_stream.update calendar_grid_id(@graph), partial: "graphs/calendar_days", locals: { graph: @graph, calendar: ContributionCalendar.new(@graph), editable: true } %>
+<% calendar = ContributionCalendar.new(@graph) %>
+<%# An activity square's color depends only on its own entry, so replace just that square. Count squares are shaded relative to the busiest day, so redraw the whole grid. The square must come before the editor, which re-marks it as selected. %>
+<% if @graph.mode_activity? %>
+  <%= turbo_stream.replace square_id(@graph, @entry.logged_on), partial: "entries/square", locals: { graph: @graph, day: calendar.day(@entry.logged_on, (@entry if @entry.persisted?)), editable: true } %>
+<% else %>
+  <%= turbo_stream.update calendar_grid_id(@graph), partial: "graphs/calendar_days", locals: { graph: @graph, calendar: calendar, editable: true } %>
+<% end %>
 <%= turbo_stream.update "entry_editor", partial: "entries/editor", locals: { graph: @graph, entry: @entry } %>
 <%= turbo_stream.update "toasts", partial: "shared/toasts" %>
