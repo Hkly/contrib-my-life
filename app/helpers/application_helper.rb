@@ -33,6 +33,24 @@ module ApplicationHelper
     end
   end
 
+  # iPhone screens as [width, height, scale] in points, newest first. Images live in public/launch.
+  LAUNCH_SCREENS = [
+    [ 440, 956, 3 ], [ 430, 932, 3 ], [ 402, 874, 3 ], [ 393, 852, 3 ], [ 428, 926, 3 ],
+    [ 390, 844, 3 ], [ 375, 812, 3 ], [ 414, 896, 3 ], [ 414, 896, 2 ], [ 375, 667, 2 ]
+  ].freeze
+
+  # Splash images for the installed iPhone app, which iOS only shows for an exact screen match.
+  def launch_screen_tags(theme)
+    schemes = theme == "system" ? %w[light dark] : [ theme ]
+    safe_join(LAUNCH_SCREENS.flat_map do |width, height, scale|
+      schemes.map do |scheme|
+        media = "(device-width: #{width}px) and (device-height: #{height}px) and (-webkit-device-pixel-ratio: #{scale}) and (orientation: portrait)"
+        media += " and (prefers-color-scheme: #{scheme})" if theme == "system"
+        tag.link(rel: "apple-touch-startup-image", media:, href: "/launch/#{scheme}-#{width * scale}x#{height * scale}.png")
+      end
+    end, "\n")
+  end
+
   def current_theme
     authenticated? ? Current.user.theme : "system"
   end
