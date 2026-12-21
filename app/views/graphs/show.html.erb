@@ -1,6 +1,6 @@
 <% content_for :title, @graph.display_name %>
 
-<div class="w-full">
+<div class="w-full" data-controller="square-picker" data-action="click->square-picker#pick">
   <%= back_link_to "All graphs", graphs_path %>
 
   <div class="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -13,7 +13,8 @@
   </div>
 
   <div class="mt-4 card">
-    <%= turbo_frame_tag "entry_editor" do %>
+    <%# Fades a little if a day takes a moment to load, so a tap never looks ignored. %>
+    <%= turbo_frame_tag "entry_editor", class: "block transition-opacity aria-busy:opacity-60 aria-busy:delay-150" do %>
       <% if @todays_entry %>
         <%= render "entries/editor", graph: @graph, entry: @todays_entry %>
       <% else %>

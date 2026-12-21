@@ -4,6 +4,13 @@ module GraphsHelper
   # Share of the graph color mixed into the empty color for count levels 1 through 4.
   LEVEL_WEIGHTS = [ 0, 0.4, 0.6, 0.8, 1.0 ].freeze
 
+  # Activity pill colors, driven by aria-pressed so the page can flip them before the save finishes.
+  def pill_state_classes
+    "border-gray-300 bg-white hover:bg-gray-50 active:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700 dark:active:bg-gray-600 " \
+      "aria-pressed:border-gray-900 aria-pressed:bg-gray-900 aria-pressed:text-white " \
+      "dark:aria-pressed:border-gray-100 dark:aria-pressed:bg-gray-100 dark:aria-pressed:text-gray-900"
+  end
+
   def calendar_grid_id(graph)
     "graph_#{graph.id}_calendar"
   end

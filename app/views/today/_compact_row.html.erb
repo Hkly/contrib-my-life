@@ -15,7 +15,7 @@
       <%= link_to "Add an activity", new_graph_activity_path(graph), class: "link text-sm", data: { turbo_frame: "_top" } %>
     <% else %>
       <%= form_with model: entry, url: graph_entry_path(graph, entry.logged_on.iso8601), method: :patch, namespace: dom_id(graph), class: "block",
-            data: graph.mode_count? ? { controller: "count-autosave", count_autosave_clearable_value: true } : {} do |form| %>
+            data: graph.mode_count? ? { controller: "count-autosave", count_autosave_clearable_value: true } : { controller: "entry-feedback", entry_feedback_square_id_value: square_id(graph, entry.logged_on), action: "turbo:submit-start->entry-feedback#start turbo:submit-end->entry-feedback#end" } do |form| %>
         <%= render "shared/errors", record: entry %>
 
         <% if graph.mode_count? %>
@@ -29,13 +29,15 @@
           <% shown, more = compact_activity_choices(graph, entry) %>
           <% pill_class = "inline-flex max-w-32 shrink-0 items-center gap-1 rounded-full border px-2 py-1.5 text-sm font-medium cursor-pointer" %>
           <% unselected_class = "border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 active:bg-gray-100 dark:active:bg-gray-600" %>
+          <% empty_color = level_color(graph, 0) %>
           <div class="flex flex-wrap items-center gap-1 xs:flex-nowrap xs:justify-end" role="group" aria-label="What did you do?">
             <% shown.each do |activity| %>
               <% selected = entry.persisted? && entry.activity_id == activity.id %>
               <%# The selected activity clears the day. Its _method comes after the form's hidden one, so it wins. %>
               <%= form.button type: "submit", name: selected ? "_method" : "entry[activity_id]", value: selected ? "delete" : activity.id,
                     aria: { pressed: selected }, title: selected ? "#{activity.name} (click again to clear)" : activity.name,
-                    class: [ pill_class, selected ? "border-gray-900 bg-gray-900 text-white dark:border-gray-100 dark:bg-gray-100 dark:text-gray-900" : unselected_class ] do %>
+                    data: selected ? { square_color: empty_color, clears_day: true } : { square_color: activity.color },
+                    class: "#{pill_class} #{pill_state_classes}" do %>
                 <span class="size-2.5 shrink-0 rounded-full ring-1 ring-black/10 dark:ring-white/20" style="background-color: <%= activity.color %>"></span>
                 <span class="truncate"><%= activity.name %></span>
               <% end %>
@@ -46,7 +48,7 @@
                 <summary class="<%= pill_class %> <%= unselected_class %> list-none [&::-webkit-details-marker]:hidden" aria-label="<%= more.size %> more activities" title="More activities">+<%= more.size %></summary>
                 <div class="absolute right-0 z-20 mt-2 flex w-56 max-w-[calc(100vw-2rem)] flex-col rounded-xl border border-gray-200 bg-white p-1.5 shadow-lg dark:border-gray-700 dark:bg-gray-900">
                   <% more.each do |activity| %>
-                    <%= form.button type: "submit", name: "entry[activity_id]", value: activity.id,
+                    <%= form.button type: "submit", name: "entry[activity_id]", value: activity.id, data: { square_color: activity.color },
                           class: "flex items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-800 cursor-pointer" do %>
                       <span class="size-2.5 shrink-0 rounded-full ring-1 ring-black/10 dark:ring-white/20" style="background-color: <%= activity.color %>"></span>
                       <span class="break-words"><%= activity.name %></span>
