@@ -12,7 +12,7 @@ module ApplicationHelper
   end
 
   def tab_link_to(label, path, active:, &icon)
-    link_to path, aria: { current: ("page" if active) },
+    link_to path, aria: { current: ("page" if active) }, data: { nav_transition: "tab" },
       class: [ "flex flex-1 flex-col items-center gap-0.5 pt-2 pb-1 text-[11px] font-medium",
                active ? "text-gray-900 dark:text-gray-100" : "text-gray-400 active:text-gray-600 dark:text-gray-500 dark:active:text-gray-300" ] do
       capture(&icon) + tag.span(label)
@@ -20,7 +20,7 @@ module ApplicationHelper
   end
 
   def back_link_to(label, path)
-    link_to "← #{label}", path, class: "text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
+    link_to "← #{label}", path, data: { nav_transition: "back" }, class: "text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100"
   end
 
   # A quiet plus-icon button; the label is kept for screen readers and the hover tooltip.

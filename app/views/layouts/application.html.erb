@@ -7,6 +7,7 @@
     <meta name="apple-mobile-web-app-title" content="Contrib My Life">
     <meta name="application-name" content="Contrib My Life">
     <meta name="mobile-web-app-capable" content="yes">
+    <meta name="view-transition" content="same-origin">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -34,7 +35,7 @@
     <%# Phones get app-style navigation when signed in: a top bar on nested pages and a bottom tab bar. %>
     <% app_nav = authenticated? %>
     <%# Opaque, full width, and stuck to the top so iOS 26+ home screen apps show a solid status bar instead of blurring the header. %>
-    <header class="<%= class_names("sticky top-0 z-30 bg-white border-b border-gray-200 pt-[env(safe-area-inset-top)] dark:bg-gray-900 dark:border-gray-800", "max-sm:border-b-0": app_nav && !content_for?(:top_bar)) %>">
+    <header class="<%= class_names("[view-transition-name:app-header] sticky top-0 z-30 bg-white border-b border-gray-200 pt-[env(safe-area-inset-top)] dark:bg-gray-900 dark:border-gray-800", "max-sm:border-b-0": app_nav && !content_for?(:top_bar)) %>">
       <% if app_nav && content_for?(:top_bar) %>
         <div class="sm:hidden"><%= yield :top_bar %></div>
       <% end %>

@@ -78,3 +78,38 @@
     @apply rounded-xl border border-gray-200 bg-white p-4 sm:p-5 dark:border-gray-800 dark:bg-gray-900;
   }
 }
+
+/* Page transitions. Turbo runs these with the View Transitions API (see the view-transition meta tag)
+   and skips them when the user asks for reduced motion. The header and tab bar are named in the
+   markup, so they stay in place while the page under them moves. */
+::view-transition-group(*) {
+  animation-duration: 150ms;
+}
+
+@media (width < 40rem) {
+  /* Push: the new page slides in from the right over the old one, like tapping into a page in an iOS app. */
+  html:not([data-turbo-visit-direction=back]):not([data-nav-transition=back], [data-nav-transition=tab], [data-nav-transition=fade]) {
+    &::view-transition-old(root) { animation: 320ms var(--ease-ios) both page-slide-out-left; }
+    &::view-transition-new(root) { animation: 320ms var(--ease-ios) both page-slide-in-right; }
+  }
+
+  /* Back: the current page slides off to the right, showing the one under it. */
+  html[data-turbo-visit-direction=back], html[data-nav-transition=back] {
+    &::view-transition-old(root) { animation: 320ms var(--ease-ios) both page-slide-out-right; z-index: 1; }
+    &::view-transition-new(root) { animation: 320ms var(--ease-ios) both page-slide-in-left; }
+  }
+
+  /* Tabs switch instantly, like native tab bars. */
+  html[data-nav-transition=tab]:not([data-turbo-visit-direction=back]) {
+    &::view-transition-old(root), &::view-transition-new(root) { animation: none; }
+  }
+}
+
+:root {
+  --ease-ios: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes page-slide-in-right { from { transform: translateX(100%); } }
+@keyframes page-slide-out-left { to { transform: translateX(-30%); filter: brightness(0.9); } }
+@keyframes page-slide-in-left { from { transform: translateX(-30%); filter: brightness(0.9); } }
+@keyframes page-slide-out-right { to { transform: translateX(100%); } }
